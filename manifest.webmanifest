@@ -1,0 +1,23 @@
+{
+ "name": "NatureOdonto – Guia do Paciente",
+ "short_name": "NatureOdonto",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#053b38",
+ "theme_color": "#053b38",
+ "lang": "pt-BR",
+ "icons": [
+  {
+   "src": "icon192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
