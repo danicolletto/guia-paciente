@@ -98,7 +98,7 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,14px)}
 /* formulários */
 .lead{font-size:1.02rem;color:var(--soft);margin:.4rem 0 10px}
 label.f{display:block;font-weight:700;margin:14px 0 6px}
-input[type=date],.search{width:100%;min-height:50px;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit}
+input[type=date],input[type=text],.search{width:100%;min-height:50px;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit}
 .hint{font-size:.88rem;color:var(--soft);margin:6px 0 0}
 .check{display:flex;align-items:center;gap:12px;padding:13px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);margin:8px 0;cursor:pointer;font-weight:600}
 .check input{width:22px;height:22px;accent-color:var(--verde);flex:none}
@@ -148,10 +148,150 @@ input[type=date],.search{width:100%;min-height:50px;font-size:16px;padding:12px 
 .ct{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
 .ct:last-child{border:0}.ct b{display:block;font:700 1rem Quicksand,sans-serif}.ct .v{overflow-wrap:anywhere;color:var(--soft)}
 /* navegação */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.bar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;min-height:62px;color:var(--soft);text-decoration:none;font-size:.72rem;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bar a{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;min-height:62px;color:var(--soft);text-decoration:none;font-size:11px;font-weight:700;line-height:1.15;text-align:center;letter-spacing:-.02em;white-space:nowrap}
 .bar a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .bar a.on{color:var(--verde)}
+.tip .mais{display:inline-block;margin-top:4px;font-weight:700;font-size:.88rem;color:var(--verde)}
+.sec[id]{scroll-margin-top:72px}
+.fase{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--verde2)}
+.fase .idade{display:block;font:700 1.15rem Quicksand,sans-serif;color:var(--verde);margin-bottom:2px}
+.fase p{margin:0;font-size:.95rem}
+.erow{align-items:flex-start}
+.erow small{margin-top:2px}
+.erow .lado{display:inline;font:700 .9rem "Nunito Sans",sans-serif;color:var(--ink)}
+.erow.agora{background:var(--ouro2);border-radius:12px;padding-left:12px;padding-right:12px;border-bottom-color:transparent}
+.erow .st{margin:0 0 0 6px;vertical-align:middle}
+/* blocos que abrem e fecham */
+.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+.acc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;min-height:60px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .tx{flex:1}.acc summary b{display:block;font:700 1.03rem Quicksand,sans-serif}.acc summary small{color:var(--soft);font-size:.85rem}
+.acc .chev{font-size:1.5rem;color:var(--ouro);transition:transform .2s}
+.acc[open] .chev{transform:rotate(90deg)}
+.acc[open] summary{border-bottom:1px solid var(--line)}
+.accb{padding:6px 16px 14px}
+.accb ul{margin:0;padding-left:1.2rem}.accb li{margin:.35rem 0}.accb li::marker{color:var(--ouro)}
+.cuidt{display:block;font:700 .9rem "Nunito Sans",sans-serif;color:var(--verde);margin-bottom:2px}
+.dica{padding:10px 0;border-bottom:1px dashed var(--line)}.dica:last-child{border-bottom:0}
+.dica b{display:block;font:700 1rem Quicksand,sans-serif}.dica p{margin:2px 0 0;color:var(--soft);font-size:.95rem;line-height:1.45}
+.acc[id]{scroll-margin-top:72px}
+@media(prefers-reduced-motion:reduce){.acc .chev{transition:none}}
+/* comece por aqui */
+.guia{border:1.5px solid var(--ouro);background:linear-gradient(var(--card),var(--card)) padding-box}
+.passos{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.passos a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);text-decoration:none;color:var(--ink)}
+.passos .num{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 1rem Quicksand,sans-serif;background:var(--ouro2);color:light-dark(#8a6512,var(--ouro))}
+.passos .num svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.passos b{display:block;font:700 1rem Quicksand,sans-serif}.passos small{display:block;color:var(--soft);font-size:.88rem;line-height:1.35}
+.passos li.ok .num{background:var(--verde);color:light-dark(#fff,#03201e)}
+.passos li.ok b{text-decoration:line-through;color:var(--soft)}
+.linkbtn{background:none;border:0;color:var(--soft);font-size:.88rem;text-decoration:underline;margin-top:10px;min-height:40px;padding:0}
+.wawrap{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:10px;font-size:.88rem;color:var(--soft)}
+.wabtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 12px;border-radius:999px;border:1.5px solid #1f8f4e;color:light-dark(#1a7a43,#7fe0a6);font-weight:700;font-size:.88rem;text-decoration:none;background:light-dark(#fff,transparent)}
+.wabtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.box.a .wawrap{margin-top:12px}
+/* caderneta */
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.mini div,.rbox{background:var(--bg);border-radius:12px;padding:10px 12px}
+.mini small,.rbox small{display:block;color:var(--soft);font-size:.8rem;font-weight:700}
+.mini b,.rbox b{display:block;font:700 1.05rem Quicksand,sans-serif;margin-top:2px}
+.resumo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rbox{background:var(--card);border:1px solid var(--line)}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+textarea{width:100%;font:16px/1.5 "Nunito Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.opc{font-weight:400;color:var(--soft)}
+.evo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end}
+.evo b,.evo2 b{display:block;font:700 1.5rem Quicksand,sans-serif;color:var(--verde)}
+.evo small,.evo2 small{display:block;color:var(--soft);font-size:.85rem;line-height:1.35}
+.barras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;height:90px;align-items:end}
+.barras div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.barras span{display:block;width:100%;max-width:34px;min-height:3px;background:var(--verde);border-radius:6px 6px 2px 2px}
+.barras small{font-size:.72rem;color:var(--soft);white-space:nowrap}
+.evo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.hist{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.hist .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hist .hd b{font:700 1.05rem Quicksand,sans-serif}
+.hist .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.hist p{margin:8px 0 0}.hist small{display:block;color:var(--soft);margin-top:6px;font-size:.88rem}
+.apagar{margin:0;min-height:36px;color:var(--alerta)}
+/* análise de risco */
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.prog span{display:block;height:100%;background:var(--verde);border-radius:99px;transition:width .3s}
+.rq{font-size:1.3rem;line-height:1.3;margin:10px 0 14px}
+.rq small{display:block;font:400 .95rem "Nunito Sans",sans-serif;color:var(--soft);margin-top:6px}
+.ropts{display:grid;gap:10px}
+.ropt{min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:1.02rem;text-align:left;padding:12px 16px}
+.ropt.on{border-color:var(--verde);background:var(--verde2)}
+.ropt:active{transform:scale(.99)}
+.rcard .rtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rcard .st{margin:0;font-size:.85rem}
+.meter{height:10px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
+.meter span{display:block;height:100%;border-radius:99px}
+.meter .ok{background:var(--verde)}.meter .perto{background:var(--ouro)}.meter .atr{background:var(--alerta)}
+.rcard ul{margin:4px 0 0;padding-left:1.2rem}.rcard li{margin:.35rem 0}.rcard li::marker{color:var(--ouro)}
+.rchips{display:flex;gap:14px;flex-wrap:wrap;font-weight:700}
+.rchips .st{margin:0 0 0 4px}
+@media(prefers-reduced-motion:reduce){.prog span{transition:none}}
+/* tela inicial mais leve */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:120px}
+.tile .ic{position:relative}
+.tile b{font:700 1rem Quicksand,sans-serif;line-height:1.2}
+.tile small{color:var(--soft);font-size:.84rem;line-height:1.3}
+.dot{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:var(--alerta);border:2px solid var(--card)}
+.kids{border:1.5px solid var(--ouro);background:linear-gradient(180deg,var(--ouro2),var(--card) 70%)}
+.pbtn{display:grid;place-items:center;text-decoration:none}
+.pbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* perfil */
+.pgrupo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.pgrupo>b{display:block;font:700 1rem Quicksand,sans-serif;margin-bottom:4px}
+.pgrupo .check{margin:6px 0}
+/* boas-vindas */
+body.wizmode .bar{display:none}
+body.wizmode .top .fsbtn.pbtn{visibility:hidden}
+.wintro{text-align:center;padding-top:6px}
+.wintro img{display:block;width:100%;max-width:420px;margin:0 auto 18px;border-radius:14px;background:var(--deep)}
+.wintro h1{margin-bottom:8px}
+.wintro p{color:var(--soft);margin:0 auto 18px;max-width:30em}
+.ic.big{width:64px;height:64px;margin:6px auto 12px}.ic.big svg{width:34px;height:34px}
+.wnav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+.ropt.multi{position:relative;padding-left:48px}
+.ropt.multi::before{content:"";position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:6px;border:2px solid var(--line);background:var(--card)}
+.ropt.multi.on::before{background:var(--verde);border-color:var(--verde);box-shadow:inset 0 0 0 3px var(--card)}
+#v-boasvindas h2{margin-bottom:10px}
+.cal{margin-top:10px}
+.cal summary{cursor:pointer;color:var(--soft);font-size:.9rem;font-weight:700;min-height:36px;display:flex;align-items:center}
+.cal summary::marker{color:var(--ouro)}
+/* data: digitar ou calendário */
+.dfield{position:relative;display:flex;align-items:stretch;gap:8px}
+.dfield>input[type=text]{flex:1;min-width:0;letter-spacing:.04em}
+.dfield>input.bad{border-color:var(--alerta);box-shadow:0 0 0 2px color-mix(in srgb,var(--alerta) 25%,transparent)}
+.dcal{position:relative;flex:0 0 52px;display:grid;place-items:center;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--verde);cursor:pointer;overflow:hidden}
+.dcal svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;pointer-events:none}
+.dcal input[type=date]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:16px}
+.dcal input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.derr{display:block;color:var(--alerta);font-weight:700;margin-top:4px}
+/* várias crianças */
+.filhos{margin-top:10px}
+.filho{background:var(--bg2,rgba(127,224,166,.08));border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin:0 0 10px}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fhead b{font:700 1rem Quicksand,sans-serif}
+.ffase .fase{margin-top:10px}
+.klist{margin:.4rem 0 0;padding-left:1.1rem;color:var(--soft)}
+.klist li{margin:.2rem 0}
+/* saúde ligada ao perfil */
+.acc.meu{border-color:var(--verde)}
+.acc summary .tx .st{margin-left:8px;vertical-align:middle;font-size:.72rem}
+.sperg{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.sperg>b{display:block;font:700 .95rem Quicksand,sans-serif;margin-bottom:2px}
+.sperg .check{margin:6px 0}
+.sperg small{display:block;color:var(--soft);margin-top:4px}
+/* ilustrações */
+.ilu{display:block;margin:14px 0 18px;border-radius:20px;overflow:hidden;background:#f3f7f2;box-shadow:0 6px 24px -12px #053b3855}
+.ilu img{display:block;width:100%;height:100%;object-fit:cover;-webkit-mask-image:none!important;mask-image:none!important;max-width:none!important}
+.hero .ilu{max-width:520px;margin:16px auto 0;box-shadow:0 10px 30px -14px #000a}
+.ilu-wait{height:1px;overflow:hidden;opacity:0;margin:0}
 
 </style>
 </head>
@@ -168,8 +308,11 @@ input[type=date],.search{width:100%;min-height:50px;font-size:16px;padding:12px 
   <div class="hero">
     <img src="data:image/jpeg;base64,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" alt="NatureOdonto – Odontologia humanizada">
     <p>Seu guia de cuidados entre uma consulta e outra.</p>
+    <div data-ilu="sorriso"></div>
   </div>
 
+  <div class="card guia" id="cGuia"></div>
+  <div class="card kids" id="cKids" hidden></div>
   <div class="card" id="cRev"></div>
 
   <div class="card" id="cRotina">
@@ -178,26 +321,26 @@ input[type=date],.search{width:100%;min-height:50px;font-size:16px;padding:12px 
     <div class="streak"><span id="stTxt"></span><a href="#cuidados" style="font-weight:700">Escovar com timer ›</a></div>
   </div>
 
-  <div class="card" id="cPerfil"></div>
+  <div class="card" id="cPerfil" hidden></div>
 
-  <div class="card">
-    <div class="kick"><span class="ic i-o" data-i="spark"></span>Acabei de fazer…</div>
-    <div class="chips" id="fiz"></div>
-  </div>
-
-  <div class="card" id="cAuto"></div>
-
-  <h2 style="margin-top:22px">Explore</h2>
-  <div class="menu">
-    <a class="mi" href="#tratamentos"><span class="ic" data-i="tooth"></span><span class="tx"><b>Tratamentos</b><small>Como funciona cada um e como cuidar</small></span><span class="ar">›</span></a>
-    <a class="mi" href="#prevencao"><span class="ic" data-i="shield"></span><span class="tx"><b>Prevenção</b><small>Escovação, fio dental, flúor e hábitos</small></span><span class="ar">›</span></a>
-    <a class="mi" href="#saude"><span class="ic" data-i="heart"></span><span class="tx"><b>Saúde geral e boca</b><small>Diabetes, gestação, remédios e mais</small></span><span class="ar">›</span></a>
-    <a class="mi" href="#saber"><span class="ic i-o" data-i="spark"></span><span class="tx"><b>Mitos e verdades</b><small>Teste o que você sabe</small></span><span class="ar">›</span></a>
-    <a class="mi" href="#urgencia"><span class="ic i-a" data-i="alert"></span><span class="tx"><b>Urgências</b><small>Dente quebrou, caiu ou dor forte</small></span><span class="ar">›</span></a>
-  </div>
+  <h2 style="margin-top:22px">Ferramentas</h2>
+  <div class="tiles" id="tiles"></div>
 
   <div class="card curio" id="curioDia"></div>
   <p class="priv">Suas marcações ficam salvas só neste celular. Nada é enviado para a clínica.</p>
+</section>
+
+<!-- BOAS-VINDAS -->
+<section class="view" id="v-boasvindas">
+  <div id="wiz"></div>
+</section>
+
+<!-- ACABEI DE FAZER -->
+<section class="view" id="v-fiz">
+  <button class="back" data-back>‹ Início</button>
+  <h2>Acabei de fazer…</h2>
+  <p class="lead">Escolha o tratamento para ver as orientações gerais.</p>
+  <div class="list" id="fizLista"></div>
 </section>
 
 <!-- REVISÃO -->
@@ -214,14 +357,16 @@ input[type=date],.search{width:100%;min-height:50px;font-size:16px;padding:12px 
   <p class="hint" id="revMsg" aria-live="polite"></p>
 </section>
 
-<!-- MEU SORRISO -->
+<!-- MEU PERFIL -->
 <section class="view" id="v-perfil">
   <button class="back" data-back>‹ Início</button>
-  <h2>Meu sorriso</h2>
-  <p class="lead">Marque o que vale para você. A tela inicial passa a mostrar os cuidados mais importantes no seu caso.</p>
-  <div id="perfilLista"></div>
-  <button class="btn full" id="perfilOk" style="margin-top:10px">Pronto</button>
-  <p class="priv">Essas informações ficam só neste celular.</p>
+  <h2>Meu perfil</h2>
+  <p class="lead">O app usa estas respostas para mostrar os cuidados mais importantes para você. Mude quando quiser.</p>
+  <div id="meusCuid"></div>
+  <h3 class="grp">Minhas respostas</h3>
+  <div id="perfilForm"></div>
+  <button class="btn full" id="perfilOk" style="margin-top:14px">Pronto</button>
+  <p class="priv">São orientações gerais. Siga sempre as orientações do seu dentista e do seu médico. Essas informações ficam só neste celular.</p>
 </section>
 
 <!-- AUTOEXAME -->
@@ -232,7 +377,75 @@ input[type=date],.search{width:100%;min-height:50px;font-size:16px;padding:12px 
   <div id="autoLista"></div>
   <div class="box o"><h3>O que observar</h3><ul><li>Ferida que não sara em 15 dias.</li><li>Manchas brancas ou vermelhas.</li><li>Caroços ou inchaços.</li><li>Sangramento ou dor sem motivo.</li></ul></div>
   <button class="btn full" id="autoOk">Concluí o autoexame deste mês</button>
-  <p class="hint">Encontrou algo diferente? <a href="#contato">Procure o dentista</a>.</p>
+  <p class="hint" id="autoWa">Encontrou algo diferente? Procure o dentista.</p>
+</section>
+
+<!-- ANÁLISE DE RISCO -->
+<section class="view" id="v-risco">
+  <button class="back" data-back>‹ Início</button>
+  <h2>Meu risco</h2>
+  <div id="rQuiz">
+    <p class="lead">12 perguntas rápidas sobre seus hábitos e sua boca. No fim, você vê seus pontos de atenção.</p>
+    <div class="prog"><span id="rBar"></span></div>
+    <p class="hint" id="rNum"></p>
+    <h3 class="rq" id="rPerg"></h3>
+    <div class="ropts" id="rOpts"></div>
+    <button class="linkbtn" id="rVoltar">‹ Pergunta anterior</button>
+  </div>
+  <div id="rRes" hidden></div>
+  <p class="note">Esta não é uma avaliação clínica nem um diagnóstico. Ela ajuda você a conhecer seus hábitos. Só o dentista, no exame, define o seu risco e o intervalo das suas revisões.</p>
+</section>
+
+<!-- CADERNETA -->
+<section class="view" id="v-caderneta">
+  <button class="back" data-back>‹ Início</button>
+  <h2>Minha caderneta</h2>
+  <p class="lead">Sua caderneta digital de saúde bucal. Depois de cada consulta, registre o que foi feito e as orientações que recebeu.</p>
+  <div class="resumo" id="cadResumo"></div>
+  <button class="btn full" id="cadNovoBtn" style="margin-top:12px">Registrar consulta</button>
+  <div class="card" id="cadForm" hidden>
+    <h3>Nova consulta</h3>
+    <label class="f" for="cadData">Data da consulta</label>
+    <input type="date" id="cadData">
+    <label class="f">O que foi feito?</label>
+    <div class="chips wrap" id="cadTipos"></div>
+    <label class="f" for="cadObs">Orientações que recebi <span class="opc">(opcional)</span></label>
+    <textarea id="cadObs" rows="3" placeholder="Ex.: usar escova interdental; voltar para revisar a gengiva"></textarea>
+    <label class="f">Próximo retorno recomendado pelo dentista</label>
+    <div class="chips wrap" id="cadProx"></div>
+    <div class="acts"><button class="btn" id="cadSalvar">Salvar</button><button class="btn ghost" id="cadCancelar">Cancelar</button></div>
+    <p class="hint" id="cadMsg" aria-live="polite"></p>
+  </div>
+  <h3 class="grp">Evolução dos cuidados</h3>
+  <div class="card" id="cadEvol"></div>
+  <h3 class="grp">Histórico</h3>
+  <div id="cadHist"></div>
+  <div class="acts"><button class="btn ghost sm" id="cadCopiar">Copiar resumo para mostrar ao dentista</button></div>
+  <p class="hint" id="cadCopMsg" aria-live="polite"></p>
+  <p class="priv">Fica salvo só neste celular. A caderneta é sua e não substitui o prontuário da clínica.</p>
+</section>
+
+<!-- ESPAÇO INFANTIL -->
+<section class="view" id="v-infantil">
+  <button class="back" data-back>‹ Voltar</button>
+  <h2>Espaço infantil</h2>
+  <p class="lead">Dentes, alimentação e cuidados do nascimento até a adolescência.</p>
+  <div data-ilu="infantil"></div>
+
+  <div class="card">
+    <div class="kick"><span class="ic" data-i="kid"></span>Em que fase está cada criança?</div>
+    <div class="filhos" data-modo="inf" id="infFilhos"></div>
+    <p class="hint">Opcional. Fica salvo só neste celular.</p>
+  </div>
+
+  <h3 class="grp">Calendário dos dentes</h3>
+  <div class="chips wrap" id="dentQuem"></div>
+  <div class="chips" id="dentTab"></div>
+  <div class="list" id="erup"></div>
+  <p class="hint">Cada criança tem seu ritmo: alguns meses de diferença são comuns. Na dúvida, converse com o dentista.</p>
+
+  <div id="infDicas"></div>
+  <p class="note">São orientações gerais. Siga sempre as orientações do dentista e do pediatra da criança.</p>
 </section>
 
 <!-- TRATAMENTOS -->
@@ -251,6 +464,7 @@ input[type=date],.search{width:100%;min-height:50px;font-size:16px;padding:12px 
   <button class="back" data-back>‹ Voltar</button>
   <h2>Escovação de 2 minutos</h2>
   <p class="lead">Divida a boca em quatro partes e dedique 30 segundos a cada uma.</p>
+  <div data-ilu="escovacao"></div>
   <div class="timer">
     <div class="dial">
       <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -272,14 +486,16 @@ input[type=date],.search{width:100%;min-height:50px;font-size:16px;padding:12px 
 <section class="view" id="v-prevencao">
   <h2>Prevenção</h2>
   <p class="lead">Dicas simples para proteger dentes e gengiva. Seu dentista indica o que é melhor para você.</p>
+  <div data-ilu="prevencao"></div>
   <a class="mi" href="#cuidados" style="border-top:1px solid var(--line)"><span class="ic" data-i="clock"></span><span class="tx"><b>Timer de escovação</b><small>2 minutos, com aviso para trocar de lado</small></span><span class="ar">›</span></a>
   <div id="listaPrev"></div>
+  <a class="mi" href="#saber" style="border-bottom:0;margin-top:10px"><span class="ic i-o" data-i="spark"></span><span class="tx"><b>Mitos e verdades</b><small>Teste o que você sabe</small></span><span class="ar">›</span></a>
 </section>
 
 <!-- SAÚDE -->
 <section class="view" id="v-saude">
   <h2>Saúde geral e boca</h2>
-  <p class="lead">A saúde do corpo e a da boca andam juntas. Se você se identifica com algum destes itens, conte ao seu dentista.</p>
+  <p class="lead">A saúde do corpo e a da boca andam juntas. Se você se identifica com algum destes itens, conte ao seu dentista. São orientações gerais: siga sempre o seu dentista e o seu médico.</p>
   <div id="listaSaude"></div>
 </section>
 
@@ -301,7 +517,8 @@ input[type=date],.search{width:100%;min-height:50px;font-size:16px;padding:12px 
   <div class="box a"><h3>Procure um pronto-socorro imediatamente se houver</h3>
     <ul><li>Inchaço no rosto ou pescoço com febre, dificuldade para engolir ou para respirar.</li><li>Sangramento que não para depois de 30 minutos de pressão firme com gaze.</li><li>Pancada forte na cabeça ou no rosto, com tontura, vômito ou desmaio.</li></ul></div>
   <div id="urg"></div>
-  <a class="mi" href="#contato" style="border-bottom:0"><span class="ic" data-i="phone"></span><span class="tx"><b>Contatos da clínica</b><small>Para avisar a clínica e agendar atendimento</small></span><span class="ar">›</span></a>
+  <div class="wawrap" id="urgWa" style="margin-top:14px"></div>
+  <a class="mi" href="#contato" style="border-bottom:0"><span class="ic" data-i="phone"></span><span class="tx"><b>Contatos da clínica</b><small>Endereço, mapa e outros contatos</small></span><span class="ar">›</span></a>
 </section>
 
 <!-- CONTATO -->
@@ -328,6 +545,7 @@ input[type=date],.search{width:100%;min-height:50px;font-size:16px;padding:12px 
   <a href="#prevencao" data-nav="prevencao"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Prevenção</a>
   <a href="#saude" data-nav="saude"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>Saúde</a>
   <a href="#contato" data-nav="contato"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Contato</a>
+  <a href="#perfil" data-nav="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg>Perfil</a>
 </nav>
 
 <script>
@@ -381,6 +599,7 @@ IC.sunr='<circle cx="12" cy="14" r="4"/><path d="M12 4v3M4 14H2M22 14h-2M5.6 7.6
 IC.moon='<path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z"/>';
 IC.floss='<path d="M5 3c3 4 3 14 0 18M19 3c-3 4-3 14 0 18M7 12h10"/>';
 IC.mirror='<ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16v5M9 21h6"/>';
+IC.book='<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>';
 IC.smile='<circle cx="12" cy="12" r="9"/><path d="M8 14c2 2.5 6 2.5 8 0M9 9.5v.5M15 9.5v.5"/>';
 const svg = k => `<svg viewBox="0 0 24 24">${IC[k]||IC.tooth}</svg>`;
 
@@ -525,26 +744,30 @@ const PREV = [
 ];
 
 const SAUDE = [
- {t:"Diabetes",ic:"drop",txt:"Quem tem diabetes tem mais risco de doença na gengiva. E a gengiva inflamada dificulta o controle do açúcar no sangue. Cuidar da boca ajuda a cuidar do diabetes.",
+ {id:"diabetes",t:"Diabetes",ic:"drop",txt:"Quem tem diabetes tem mais risco de doença na gengiva. E a gengiva inflamada dificulta o controle do açúcar no sangue. Cuidar da boca ajuda a cuidar do diabetes.",
   cuid:["Faça revisões com mais frequência.","Conte ao dentista como está sua glicemia.","Gengiva sangrando ou dentes mexendo precisam de avaliação."]},
- {t:"Gestação",ic:"user",txt:"Os hormônios deixam a gengiva mais sensível e com tendência a sangrar.",
+ {id:"gestacao",t:"Gestação",ic:"user",txt:"Os hormônios deixam a gengiva mais sensível e com tendência a sangrar.",
   cuid:["O tratamento odontológico é seguro na gestação.","Faça acompanhamento com o dentista no pré-natal.","Depois de vomitar, bocheche água e espere um pouco para escovar."]},
- {t:"Cigarro e cigarro eletrônico",ic:"alert",txt:"O cigarro aumenta o risco de doença na gengiva, câncer de boca, manchas e perda de implantes. O cigarro eletrônico também não é seguro.",
+ {id:"menopausa",t:"Menopausa",ic:"user",txt:"Com a queda dos hormônios, podem aparecer boca seca, sensação de ardência na boca, mudança no paladar e gengiva mais sensível. A osteoporose, mais comum nessa fase, também pode afetar o osso que sustenta os dentes.",
+  cuid:["Mantenha as revisões em dia.","Boca seca ou ardência: conte ao dentista e ao seu ginecologista.","Se usa remédio para osteoporose, avise o dentista."]},
+ {id:"coracao",t:"Doenças do coração",ic:"heart",txt:"Manter a boca saudável é a forma mais importante de proteger o coração de infecções causadas por bactérias da boca. Algumas condições, como válvula cardíaca artificial, endocardite anterior, alguns problemas de coração de nascença e transplante cardíaco, pedem antibiótico antes de certos tratamentos. Essa decisão é do dentista junto com o cardiologista.",
+  cuid:["Sempre informe seu problema de coração e os remédios que usa.","Nunca pare o remédio que afina o sangue por conta própria antes de um procedimento.","Não tome antibiótico por conta própria."]},
+ {id:"apneia",t:"Apneia do sono",ic:"moon",txt:"Na apneia, a respiração para várias vezes durante o sono. O diagnóstico é feito pelo médico, com um exame do sono. Em alguns casos, um aparelho feito pelo dentista, que leva a mandíbula um pouco para a frente durante o sono, pode ajudar. Ele é usado sempre com indicação e acompanhamento do médico.",
+  cuid:["Ronco alto, pausas na respiração e cansaço durante o dia: procure um médico.","Quem dorme de boca aberta ou usa CPAP pode ter boca seca: beba água e capriche na escovação da noite.","Quem usa aparelho para apneia deve fazer revisões com o dentista, porque a mordida pode mudar com o tempo."]},
+ {id:"idosos",t:"Mais de 65 anos",ic:"user",txt:"Com a idade, a gengiva pode baixar e deixar a raiz à mostra, que tem mais risco de cárie. Muitos remédios secam a boca, e o risco de câncer de boca aumenta. Artrite, Parkinson ou outras limitações também podem dificultar a escovação.",
+  cuid:["Use creme dental com flúor todos os dias. O dentista pode indicar flúor extra.","Escova elétrica ou de cabo grosso facilita. Se houver cuidador, ele pode ajudar.","Faça revisões mesmo sem dentes ou com dentadura, e o autoexame todo mês."]},
+ {id:"cigarro",t:"Cigarro e cigarro eletrônico",ic:"alert",txt:"O cigarro aumenta o risco de doença na gengiva, câncer de boca, manchas e perda de implantes. O cigarro eletrônico também não é seguro.",
   cuid:["Parar de fumar melhora a gengiva e os tratamentos.","O SUS oferece tratamento gratuito para parar de fumar."]},
- {t:"Álcool",ic:"alert",txt:"O excesso de álcool aumenta o risco de câncer de boca, ainda mais junto com o cigarro.",
+ {id:"alcool",t:"Álcool",ic:"alert",txt:"O excesso de álcool aumenta o risco de câncer de boca, ainda mais junto com o cigarro.",
   cuid:["Beba com moderação.","Fique atento a feridas que não saram em 15 dias."]},
- {t:"Boca seca",ic:"drop",txt:"Muitos remédios diminuem a saliva. Com pouca saliva, aumentam as cáries e as feridas.",
+ {id:"boca-seca",t:"Boca seca e remédios",ic:"drop",txt:"Muitos remédios diminuem a saliva. Com pouca saliva, aumentam as cáries e as feridas.",
   cuid:["Conte ao dentista os remédios que você usa.","Beba água ao longo do dia."]},
- {t:"Coração e remédios que afinam o sangue",ic:"heart",txt:"Algumas doenças do coração pedem cuidados especiais antes de certos tratamentos.",
-  cuid:["Sempre informe seus problemas de saúde e remédios.","Nunca pare o remédio que afina o sangue por conta própria antes de um procedimento."]},
- {t:"Osteoporose",ic:"bone",txt:"Alguns remédios para os ossos podem, raramente, causar problemas no osso da boca depois de extrações.",
+ {id:"osteoporose",t:"Osteoporose",ic:"bone",txt:"Alguns remédios para os ossos podem, raramente, causar problemas no osso da boca depois de extrações.",
   cuid:["Avise o dentista se usa ou já usou remédio para osteoporose.","O ideal é passar pelo dentista antes de começar o tratamento."]},
- {t:"Tratamento de câncer",ic:"shield",txt:"Quimioterapia e radioterapia na cabeça e pescoço podem causar feridas, boca seca e cáries.",
+ {id:"cancer",t:"Tratamento de câncer",ic:"shield",txt:"Quimioterapia e radioterapia na cabeça e pescoço podem causar feridas, boca seca e cáries.",
   cuid:["Passe pelo dentista antes de começar o tratamento.","Siga as orientações de higiene da equipe."]},
- {t:"Refluxo",ic:"drop",txt:"O ácido do estômago que volta para a boca desgasta os dentes.",
-  cuid:["Trate o refluxo com seu médico.","Depois de um episódio, bocheche água antes de escovar."]},
- {t:"Idosos e dificuldade para escovar",ic:"user",txt:"Artrite, Parkinson ou outras limitações dificultam a escovação.",
-  cuid:["Escova elétrica ou de cabo grosso facilita.","Se houver cuidador, ele pode ajudar na escovação e na limpeza da prótese.","Mesmo sem dentes, faça revisões."]}
+ {id:"refluxo",t:"Refluxo",ic:"drop",txt:"O ácido do estômago que volta para a boca desgasta os dentes.",
+  cuid:["Trate o refluxo com seu médico.","Depois de um episódio, bocheche água antes de escovar."]}
 ];
 
 const FATOS = [
@@ -580,6 +803,8 @@ const URG = [
 /* ============ ARMAZENAMENTO LOCAL (só neste celular) ============ */
 const KEY = "natureodonto_app_v2";
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+if (!Array.isArray(S.filhos)) S.filhos = S.crianca ? [{nome: "", nasc: S.crianca}] : [];
+delete S.crianca;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 S.rotina = S.rotina || {}; S.perfil = S.perfil || [];
 
@@ -598,8 +823,24 @@ document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => history.
 
 /* ============ WHATSAPP (só em Contato) ============ */
 const waNum = (CLINICA.whatsapp || "").replace(/\D/g, "");
-const waLink = () => `https://wa.me/${waNum}?text=${encodeURIComponent(CLINICA.mensagemWhats)}`;
+const waLink = (msg) => `https://wa.me/${waNum}?text=${encodeURIComponent(msg || CLINICA.mensagemWhats)}`;
+const WA_IC = '<svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/><path d="M9 9.5c.3 2.4 2.1 4.2 4.5 4.5l1-1.2 2 .8-.4 1.6c-3.6.4-7.4-3.4-7-7l1.6-.4.8 2z"/></svg>';
+const waBtn = (msg, txt) => `<a class="wabtn" href="${waLink(msg)}" target="_blank" rel="noopener">${WA_IC}${txt || "WhatsApp (11) 99015-2556"}</a>`;
 document.querySelectorAll('[data-wa]').forEach(a => a.href = waLink());
+$('#autoWa').insertAdjacentHTML('beforeend', ' ' + waBtn('Olá! Vim pelo app da NatureOdonto e gostaria de agendar uma avaliação.'));
+$('#urgWa').innerHTML = 'Avise a clínica: ' + waBtn('Olá! Vim pelo app da NatureOdonto. Estou com uma urgência e gostaria de atendimento.');
+
+
+/* ============ BLOCOS QUE ABREM E FECHAM ============ */
+const grupo = (titulo, ic, itens, aberto) => `<details class="acc" ${aberto ? "open" : ""}><summary><span class="ic">${svg(ic)}</span><span class="tx"><b>${titulo}</b><small>${itens.length} dicas</small></span><span class="chev" aria-hidden="true">›</span></summary><div class="accb">${itens.map(x => `<div class="dica"><b>${x[0]}</b><p>${x[1]}</p></div>`).join("")}</div></details>`;
+
+/* ============ CONVITE PARA O PERFIL ============ */
+function renderGuia() {
+  const c = $('#cGuia'), feito = S.idade || S.perfil.length;
+  if (feito) { c.hidden = true; return; }
+  c.hidden = false;
+  c.innerHTML = `<div class="kick"><span class="ic i-o">${svg('spark')}</span>Personalize o app</div><h3>Conte um pouco sobre você</h3><p style="margin:.3rem 0 0;color:var(--soft)">Algumas perguntas rápidas para o app mostrar o que é mais importante no seu caso. Leva 1 minuto.</p><div class="acts"><a class="btn" href="#boasvindas">Começar</a></div>`;
+}
 
 /* ============ 1. PRÓXIMA REVISÃO ============ */
 const MESES_OP = [3, 4, 6, 12];
@@ -619,7 +860,8 @@ function renderRev() {
     c.innerHTML = `<div class="kick"><span class="ic">${svg('cal')}</span>Minha próxima revisão</div>
       <h3>Quando é sua próxima revisão?</h3>
       <p style="margin:.3rem 0 0;color:var(--soft)">Revisão é prevenção: problemas no começo não doem. Informe a data da sua última consulta e o app avisa quando estiver na hora de voltar.</p>
-      <div class="acts"><a class="btn" href="#revisao">Configurar lembrete</a></div>`;
+      <div class="acts"><a class="btn" href="#revisao">Configurar lembrete</a></div>
+      <div class="wawrap">Já está na hora? ${waBtn('Olá! Vim pelo app da NatureOdonto e gostaria de agendar minha revisão.', 'Agendar pelo WhatsApp')}</div>`;
     return;
   }
   const last = parseYmd(S.rev.last), prox = addMeses(last, S.rev.meses), h = hoje();
@@ -639,11 +881,10 @@ function renderRev() {
       <div>${st}<p class="quando">${dataExt(prox)}</p><p>${msg}</p></div>
     </div>
     <div class="acts">
-      ${falta <= 30 ? `<a class="btn sm" href="#contato">Agendar</a>` : ""}
-      <a class="btn ghost sm" href="${L.g}" target="_blank" rel="noopener">Google Agenda</a>
-      <a class="btn ghost sm" href="${L.ics}" download="revisao-natureodonto.ics">Agenda do iPhone</a>
+      <a class="btn sm" href="${waLink('Olá! Vim pelo app da NatureOdonto e gostaria de agendar minha revisão.')}" target="_blank" rel="noopener">${falta <= 30 ? "Agendar agora pelo WhatsApp" : "Agendar pelo WhatsApp"}</a>
       <a class="btn ghost sm" href="#revisao">Editar</a>
-    </div>`;
+    </div>
+    <details class="cal"><summary>Salvar lembrete na agenda do celular</summary><div class="acts" style="margin-top:8px"><a class="btn ghost sm" href="${L.g}" target="_blank" rel="noopener">Google Agenda</a><a class="btn ghost sm" href="${L.ics}" download="revisao-natureodonto.ics">Agenda do iPhone</a></div></details>`;
 }
 function renderRevForm() {
   $('#revData').value = (S.rev && S.rev.last) || "";
@@ -679,50 +920,468 @@ $('#tog').addEventListener('click', e => {
   const k = ymd(hoje()); S.rotina[k] = S.rotina[k] || {}; S.rotina[k][b.dataset.r] = !S.rotina[k][b.dataset.r];
   const corte = new Date(hoje()); corte.setDate(corte.getDate() - 120);   // guarda só os últimos 4 meses
   Object.keys(S.rotina).forEach(d => { if (parseYmd(d) < corte) delete S.rotina[d]; });
-  save(); renderRotina();
+  save(); renderRotina(); renderGuia();
 });
 
 /* ============ 2. MEU SORRISO ============ */
 const PERFIL = [
+ {k:"restauracao",n:"Restaurações (obturações)",ic:"fill",tip:"Capriche no fio dental: a cárie pode voltar na borda da restauração. Faça as revisões.",go:"t-restauracao"},
  {k:"aparelho",n:"Aparelho ou alinhador",ic:"brace",tip:"Use escova própria e escovinha entre os dentes. Com aparelho fixo, evite alimentos duros e grudentos.",go:"t-aparelho"},
  {k:"implante",n:"Implante",ic:"screw",tip:"Limpe bem ao redor do implante, com escova e fio, e não falte às revisões.",go:"t-implante"},
  {k:"protese",n:"Prótese removível ou dentadura",ic:"denture",tip:"Tire para dormir, lave após as refeições e faça revisão pelo menos uma vez por ano.",go:"t-protese"},
  {k:"coroa",n:"Coroa, faceta ou lente",ic:"crown",tip:"Capriche no fio junto à gengiva e não use os dentes para abrir embalagens.",go:"t-coroa"},
  {k:"placa",n:"Placa para bruxismo",ic:"moon",tip:"Escove a placa todo dia, guarde no estojo e leve às consultas.",go:"t-placa"},
- {k:"diabetes",n:"Diabetes",ic:"drop",tip:"A gengiva precisa de atenção redobrada. Converse com o dentista sobre revisões mais frequentes.",go:"saude"},
- {k:"gestacao",n:"Gestação",ic:"user",tip:"O tratamento odontológico é seguro na gestação. Faça o pré-natal odontológico.",go:"saude"},
- {k:"fumo",n:"Fumo ou cigarro eletrônico",ic:"alert",tip:"Faça o autoexame da boca todo mês e não falte às revisões.",go:"autoexame"},
- {k:"remedios",n:"Uso remédios todos os dias",ic:"drop",tip:"Alguns remédios secam a boca. Beba água e conte ao dentista o que você usa.",go:"saude"},
- {k:"criancas",n:"Crianças em casa",ic:"kid",tip:"Creme dental com flúor desde o primeiro dente, e os pais ajudam na escovação.",go:"t-criancas"},
- {k:"dificuldade",n:"Dificuldade para escovar",ic:"user",tip:"Escova elétrica ou de cabo grosso facilita. Um cuidador pode ajudar.",go:"saude"}
+ {k:"gestacao",n:"Estou grávida",ic:"user",tip:"O tratamento odontológico é seguro na gestação. Faça o pré-natal odontológico.",go:"s-gestacao"},
+ {k:"menopausa",n:"Menopausa",ic:"user",tip:"Boca seca, ardência e gengiva mais sensível podem aparecer. Mantenha as revisões em dia.",go:"s-menopausa"},
+ {k:"idade65",n:"Tenho mais de 65 anos",ic:"user",tip:"A raiz exposta tem mais risco de cárie. Use flúor todos os dias e faça revisões, mesmo com dentadura.",go:"s-idosos"},
+ {k:"diabetes",n:"Diabetes",ic:"drop",tip:"A gengiva precisa de atenção redobrada. Converse com o dentista sobre revisões mais frequentes.",go:"s-diabetes"},
+ {k:"coracao",n:"Problema no coração",ic:"heart",tip:"Cuidar da boca protege o coração. Sempre informe ao dentista seu problema e seus remédios.",go:"s-coracao"},
+ {k:"apneia",n:"Apneia do sono ou ronco",ic:"moon",tip:"O diagnóstico é do médico. Em alguns casos, um aparelho feito pelo dentista ajuda durante o sono.",go:"s-apneia"},
+ {k:"fumo",n:"Fumo ou cigarro eletrônico",ic:"alert",tip:"O cigarro aumenta o risco de doença na gengiva e de câncer de boca. Faça o autoexame todo mês.",go:"s-cigarro"},
+ {k:"remedios",n:"Uso remédios todos os dias",ic:"drop",tip:"Alguns remédios secam a boca. Beba água e conte ao dentista o que você usa.",go:"s-boca-seca"},
+ {k:"bocaseca",n:"Sinto a boca seca com frequência",ic:"drop",tip:"Com pouca saliva, aumentam as cáries. Beba água ao longo do dia e conte ao dentista.",go:"s-boca-seca"},
+ {k:"osteoporose",n:"Osteoporose ou remédio para os ossos",ic:"bone",tip:"Avise sempre o dentista se usa ou já usou remédio para os ossos, principalmente antes de extrações e implantes.",go:"s-osteoporose"},
+ {k:"cancer",n:"Faço ou fiz tratamento de câncer",ic:"shield",tip:"Quimioterapia e radioterapia podem afetar a boca. O ideal é passar pelo dentista antes e durante o tratamento.",go:"s-cancer"},
+ {k:"refluxo",n:"Refluxo ou azia frequente",ic:"drop",tip:"O ácido desgasta os dentes. Depois de um episódio, bocheche água e espere um pouco para escovar.",go:"s-refluxo"},
+ {k:"alcool",n:"Bebo álcool com frequência",ic:"alert",tip:"O excesso de álcool aumenta o risco de câncer de boca. Faça o autoexame todo mês.",go:"s-alcool"},
+ {k:"criancas",n:"Crianças em casa",ic:"kid",tip:"Veja o calendário dos dentes e as dicas de alimentação e escovação para cada fase.",go:"infantil"},
+ {k:"dificuldade",n:"Dificuldade para escovar",ic:"user",tip:"Escova elétrica ou de cabo grosso facilita. Um cuidador pode ajudar.",go:"s-idosos"}
 ];
+const IDADES = [["ate17","Até 17 anos"],["18a39","18 a 39 anos"],["40a64","40 a 64 anos"],["65mais","65 anos ou mais"]];
+const GRUPOS = [
+ {id:"fase", t:"Alguma destas fases?", ks:["gestacao","menopausa"], nenhum:"Nenhuma das duas"},
+ {id:"boca", t:"O que você tem na boca?", ks:["restauracao","coroa","implante","protese","aparelho","placa"], nenhum:"Nenhum destes"},
+ {id:"saude", t:"Você tem algum destes?", ks:["diabetes","coracao","apneia","osteoporose","cancer","refluxo"], nenhum:"Nenhum destes"},
+ {id:"habitos", t:"Algum destes faz parte do seu dia a dia?", ks:["remedios","bocaseca","fumo","alcool","dificuldade"], nenhum:"Nenhum destes"}];
+const nomeP = k => (PERFIL.find(p => p.k === k) || {n: k}).n;
+function setIdade(v) { if (v === undefined && S.idade !== "65mais") return; S.idade = v; S.perfil = S.perfil.filter(k => k !== "idade65"); if (v === "65mais") S.perfil.push("idade65"); }
+function meusCuidados() { return PERFIL.filter(p => S.perfil.includes(p.k)); }
+const tipHtml = p => `<a class="tip" href="#${p.go}"><span class="ic">${svg(p.ic)}</span><span><b>${p.n}</b><small>${p.tip}</small><span class="mais">Saiba mais ›</span></span></a>`;
 function renderPerfilCard() {
-  const sel = PERFIL.filter(p => S.perfil.includes(p.k));
-  $('#cPerfil').innerHTML = `<div class="kick"><span class="ic">${svg('smile')}</span>Meu sorriso</div>` + (sel.length
-    ? `<h3>Seus cuidados</h3><div class="tips">${sel.map(p => `<a class="tip" href="#${p.go}"><span class="ic">${svg(p.ic)}</span><span><b>${p.n}</b><small>${p.tip}</small></span></a>`).join("")}</div><div class="acts"><a class="btn ghost sm" href="#perfil">Editar</a></div>`
-    : `<h3>Personalize o app</h3><p style="margin:.3rem 0 0;color:var(--soft)">Conte o que você tem, como aparelho, implante ou prótese, e veja os cuidados que valem para você.</p><div class="acts"><a class="btn" href="#perfil">Personalizar</a></div>`);
+  const sel = meusCuidados(), c = $('#cPerfil');
+  if (!sel.length) { c.hidden = true; return; }
+  c.hidden = false;
+  c.innerHTML = `<div class="kick"><span class="ic">${svg('smile')}</span>Para você</div><div class="tips">${sel.slice(0, 2).map(tipHtml).join("")}</div>
+    <div class="acts"><a class="btn ghost sm" href="#perfil">${sel.length > 2 ? `Ver todos os seus cuidados (${sel.length})` : "Ver meu perfil"}</a></div>`;
 }
 function renderPerfilForm() {
-  $('#perfilLista').innerHTML = PERFIL.map(p => `<label class="check"><input type="checkbox" value="${p.k}" ${S.perfil.includes(p.k) ? "checked" : ""}>${p.n}</label>`).join("");
+  const sel = meusCuidados();
+  $('#meusCuid').innerHTML = sel.length ? `<h3 class="grp" style="margin-top:6px">Seus cuidados</h3><div class="tips">${sel.map(tipHtml).join("")}</div>` : "";
+  $('#perfilForm').innerHTML = `<div class="pgrupo"><b>Sua idade</b><div class="chips wrap">${IDADES.map(([k, n]) => `<button class="chip ${S.idade === k ? "on" : ""}" data-idade="${k}">${n}</button>`).join("")}</div></div>` +
+    GRUPOS.map(g => `<div class="pgrupo"><b>${g.t}</b>${g.ks.map(k => `<label class="check"><input type="checkbox" value="${k}" ${S.perfil.includes(k) ? "checked" : ""}>${nomeP(k)}</label>`).join("")}</div>`).join("") +
+    `<div class="pgrupo"><b>Crianças</b><label class="check"><input type="checkbox" value="criancas" ${S.perfil.includes("criancas") ? "checked" : ""}>Tenho criança em casa</label>
+      <div class="filhos" data-modo="perfil" ${S.perfil.includes("criancas") ? "" : "hidden"}>${filhosHtml(false)}</div></div>`;
 }
-$('#perfilLista').addEventListener('change', () => { S.perfil = [...document.querySelectorAll('#perfilLista input:checked')].map(i => i.value); save(); renderPerfilCard(); });
+$('#perfilForm').addEventListener('click', e => { const b = e.target.closest('[data-idade]'); if (!b) return; setIdade(b.dataset.idade); save(); renderPerfilForm(); });
+$('#perfilForm').addEventListener('change', e => {
+  if (e.target.closest('.filhos')) return;
+  const marc = [...document.querySelectorAll('#perfilForm input[type=checkbox]:checked')].map(i => i.value);
+  S.perfil = [...marc, ...(S.idade === "65mais" ? ["idade65"] : [])]; if (S.perfil.includes("criancas") && !S.filhos.length) S.filhos.push({nome: "", nasc: ""}); save(); renderPerfilForm();
+});
 $('#perfilOk').onclick = () => { location.hash = "inicio"; };
+
+/* ============ BOAS-VINDAS (perfil em poucos passos) ============ */
+let wStep = 0, wRev = {data: "", meses: 6};
+const WSTEPS = ["intro", "idade", "fase", "boca", "saude", "habitos", "crianca", "revisao", "fim"];
+function wProg() { const n = WSTEPS.length - 2; return wStep >= 1 && wStep <= n ? `<div class="prog"><span style="width:${Math.round(wStep / n * 100)}%"></span></div><p class="hint">Passo ${wStep} de ${n}</p>` : ""; }
+function wNav(podePular) { return `<div class="wnav"><button class="btn" id="wNext">Continuar</button>${wStep > 1 ? `<button class="linkbtn" id="wPrev">‹ Voltar</button>` : ""}${podePular ? `<button class="linkbtn" id="wSkip">Pular</button>` : ""}</div>`; }
+function renderWiz() {
+  const st = WSTEPS[wStep], w = $('#wiz'); let html = "";
+  if (st === "intro") html = `<div class="wintro"><img src="${document.querySelector('.hero img').src}" alt="NatureOdonto"><h1>Bem-vindo(a)!</h1><p>Responda algumas perguntas rápidas para o app mostrar o que é mais importante para você. Leva cerca de 1 minuto, e você pode mudar as respostas quando quiser.</p>
+      <button class="btn full" id="wStart">Começar</button><button class="linkbtn" id="wLater" style="display:block;margin:12px auto 0">Agora não</button><p class="priv">Suas respostas ficam só neste celular.</p></div>`;
+  else if (st === "idade") html = `<h2>Qual é a sua idade?</h2><div class="ropts">${IDADES.map(([k, n]) => `<button class="ropt ${S.idade === k ? "on" : ""}" data-idade="${k}">${n}</button>`).join("")}</div>${wNav(true)}`;
+  else if (["fase", "boca", "saude", "habitos"].includes(st)) {
+    const g = GRUPOS.find(x => x.id === st), nenhum = !g.ks.some(k => S.perfil.includes(k)) && S["w_" + st];
+    html = `<h2>${g.t}</h2><p class="hint">Marque quantos quiser.</p><div class="ropts">${g.ks.map(k => `<button class="ropt multi ${S.perfil.includes(k) ? "on" : ""}" data-k="${k}">${nomeP(k)}</button>`).join("")}<button class="ropt multi ${nenhum ? "on" : ""}" data-none="${st}">${g.nenhum}</button></div>${wNav(true)}`;
+  } else if (st === "crianca") {
+    const tem = S.perfil.includes("criancas");
+    html = `<h2>Tem criança em casa?</h2><p class="hint">O app destaca o Espaço infantil, com o calendário dos dentes e dicas para cada fase.</p><div class="ropts"><button class="ropt ${tem ? "on" : ""}" data-cri="1">Sim</button><button class="ropt ${S.w_cri === 0 && !tem ? "on" : ""}" data-cri="0">Não</button></div>
+      ${tem ? `<div class="filhos" data-modo="wiz">${filhosHtml(false)}</div>` : ""}${wNav(true)}`;
+  } else if (st === "revisao") {
+    html = `<h2>Quando foi sua última consulta de revisão?</h2><p class="hint">Assim o app avisa quando estiver na hora de voltar.</p><input type="date" id="wRevData" value="${wRev.data}" max="${ymd(hoje())}">
+      <label class="f">O dentista pediu para voltar em:</label><div class="chips wrap">${MESES_OP.map(m => `<button class="chip ${m === wRev.meses ? "on" : ""}" data-m="${m}">${m === 12 ? "1 ano" : m + " meses"}</button>`).join("")}</div><p class="hint">Na dúvida, deixe 6 meses e confirme na próxima consulta.</p>${wNav(true).replace("Pular", "Não lembro")}`;
+  } else {
+    const n = meusCuidados().length;
+    html = `<div class="wintro"><span class="ic big">${svg('check')}</span><h1>Pronto!</h1><p>${n ? `Separamos ${n} ${n === 1 ? "cuidado" : "cuidados"} para você na tela inicial.` : "Seu app está pronto."} Você pode mudar suas respostas a qualquer momento em "Perfil", no menu de baixo.</p>
+      <a class="btn full" href="#risco">Descobrir meu risco (2 minutos)</a><a class="btn ghost full" href="#inicio" style="margin-top:10px">Ir para o início</a></div>`;
+    S.onb = true; save();
+  }
+  w.innerHTML = wProg() + html;
+}
+$('#wiz').addEventListener('click', e => {
+  const t = e.target, st = WSTEPS[wStep];
+  if (t.closest('.filhos')) return;
+  const go = d => { wStep = Math.max(0, Math.min(WSTEPS.length - 1, wStep + d)); renderWiz(); window.scrollTo(0, 0); };
+  if (t.closest('#wStart')) return go(1);
+  if (t.closest('#wLater')) { S.onb = true; save(); location.hash = "inicio"; return; }
+  if (t.closest('#wPrev')) return go(-1);
+  if (t.closest('#wSkip')) return go(1);
+  if (t.closest('#wNext')) {
+    if (st === "revisao") { const d = $('#wRevData').value; if (d) { S.rev = {last: d, meses: wRev.meses}; mesesSel = wRev.meses; save(); } }
+    return go(1);
+  }
+  const b = t.closest('[data-idade]'); if (b) { setIdade(b.dataset.idade); save(); return go(1); }
+  const k = t.closest('[data-k]'); if (k) { const v = k.dataset.k; S.perfil = S.perfil.includes(v) ? S.perfil.filter(x => x !== v) : [...S.perfil, v]; S["w_" + st] = 1; save(); return renderWiz(); }
+  const nn = t.closest('[data-none]'); if (nn) { const g = GRUPOS.find(x => x.id === nn.dataset.none); S.perfil = S.perfil.filter(x => !g.ks.includes(x)); S["w_" + st] = 1; save(); return renderWiz(); }
+  const c = t.closest('[data-cri]'); if (c) { const sim = c.dataset.cri === "1"; S.perfil = S.perfil.filter(x => x !== "criancas"); if (sim) { S.perfil.push("criancas"); if (!S.filhos.length) S.filhos.push({nome: "", nasc: ""}); } S.w_cri = sim ? 1 : 0; save(); return sim ? renderWiz() : go(1); }
+  const m = t.closest('[data-m]'); if (m) { wRev.meses = +m.dataset.m; wRev.data = $('#wRevData').value; renderWiz(); }
+});
+$('#wiz').addEventListener('change', e => { if (e.target.id === "wRevData") wRev.data = e.target.value; });
 
 /* ============ 4. ACABEI DE FAZER ============ */
 const FIZ = [["extracao","Extração"],["implante","Implante ou enxerto"],["canal","Canal"],["restauracao","Restauração"],["limpeza","Limpeza"],["clareamento","Clareamento"],["aparelho","Aparelho"],["coroa","Coroa ou lente"],["protese","Prótese"]];
-$('#fiz').innerHTML = FIZ.map(([id, n]) => `<a class="chip" href="#t-${id}">${n}</a>`).join("");
+$('#fizLista').innerHTML = FIZ.map(([id, n]) => { const t = T.find(x => x.id === id); return `<a class="row" href="#t-${id}"><span class="ic">${svg(t ? t.ic : 'tooth')}</span><span class="tx"><b>${n}</b><small>O que evitar e cuidados do dia a dia</small></span><span class="ar">›</span></a>`; }).join("");
+
+
+
+/* ============ ANÁLISE DE RISCO ============ */
+// Fatores baseados nos formulários de risco de cárie (ADA, CAMBRA) e nas perguntas de autorrelato de doença da gengiva (CDC/AAP).
+const RQ = [
+ {k:"fluor", q:"Você usa creme dental com flúor todos os dias?", o:[["Sim",0],["Não, ou não sei",1]], a:"carie", f:["","fluor"]},
+ {k:"acucar", q:"Com que frequência você come doces ou toma bebidas com açúcar fora das refeições?", d:"Refrigerante, suco, café com açúcar, balas, biscoitos.", o:[["Quase nunca",0],["1 a 2 vezes por dia",1],["3 vezes ou mais por dia",2]], a:"carie", f:["","acucar","acucar"]},
+ {k:"carie", q:"Nos últimos 3 anos, você teve cárie ou precisou fazer restauração?", o:[["Não",0],["Sim, 1 ou 2",1],["Sim, 3 ou mais",2],["Não sei",1]], a:"carie", f:["","carie","carie","carie"]},
+ {k:"seca", q:"Você sente a boca seca com frequência ou usa remédios que secam a boca?", o:[["Não",0],["Sim",1]], a:"carie", f:["","seca"], pre:["remedios","bocaseca"]},
+ {k:"aparelho", q:"Você usa aparelho ortodôntico ou prótese removível?", o:[["Não",0],["Sim",1]], a:"carie", f:["","aparelho"], pre:["aparelho","protese"]},
+ {k:"sangra", q:"Sua gengiva sangra quando você escova ou passa o fio?", o:[["Nunca",0],["Às vezes",1],["Com frequência",2]], a:"gengiva", f:["","sangra","sangra"]},
+ {k:"fio", q:"Você usa fio dental ou escova entre os dentes?", o:[["Todos os dias",0],["Às vezes",1],["Nunca",1]], a:"gengiva", f:["","fio","fio"]},
+ {k:"mole", q:"Algum dente seu está mole, ou um dentista já disse que você tem doença na gengiva ou perda de osso?", o:[["Não",0],["Sim",2],["Não sei",0]], a:"gengiva", f:["","mole",""]},
+ {k:"fumo", q:"Você fuma ou usa cigarro eletrônico?", o:[["Não",0],["Sim",2]], a:"gengiva", f:["","fumo"], pre:"fumo"},
+ {k:"diab", q:"Você tem diabetes?", o:[["Não",0],["Sim",1],["Não sei",0]], a:"gengiva", f:["","diab",""], pre:"diabetes"},
+ {k:"ferida", q:"Você tem alguma ferida, mancha ou caroço na boca há mais de 15 dias?", o:[["Não",0],["Sim",0],["Não sei",0]], a:"boca", f:["","ferida",""]},
+ {k:"ultima", q:"Quando foi sua última consulta com o dentista?", o:[["Há menos de 1 ano",0],["Entre 1 e 2 anos",0],["Há mais de 2 anos, ou não lembro",0]], a:"boca", f:["","ultima","ultima"]}];
+const RDICA = {
+ fluor:"Use creme dental com 1.000 a 1.500 ppm de flúor, 2 vezes ao dia.",
+ acucar:"Deixe os doces para as refeições e prefira água entre elas.",
+ carie:"Quem teve cárie recentemente tem mais chance de ter outras. O dentista pode indicar proteção extra.",
+ seca:"Beba água ao longo do dia e conte ao dentista os remédios que você usa.",
+ aparelho:"Capriche na limpeza ao redor do aparelho ou da prótese.",
+ sangra:"Gengiva que sangra está inflamada. Escova e fio todos os dias ajudam. Se continuar, procure o dentista.",
+ fio:"Use fio dental ou escovinha entre os dentes todos os dias.",
+ mole:"Esses sinais pedem acompanhamento regular da gengiva com o dentista.",
+ fumo:"Parar de fumar é o que mais protege a gengiva. Faça também o autoexame da boca todo mês.",
+ diab:"Manter o diabetes controlado ajuda a gengiva, e cuidar da gengiva ajuda o diabetes."};
+const NIVEL = ["baixo","moderado","alto"], NCLS = ["ok","perto","atr"];
+let rIdx = 0, rResp = {};
+function rCalc(resp) {
+  const n = {carie: 0, gengiva: 0}, fat = [];
+  RQ.forEach(q => { const v = resp[q.k]; if (v === undefined) return; const pts = q.o[v][1], fx = q.f[v];
+    if (q.a in n) n[q.a] = Math.max(n[q.a], pts); if (fx) fat.push(fx); });
+  return {carie: n.carie, gengiva: n.gengiva, fat};
+}
+function rPre() {
+  const r = {}; RQ.forEach(q => { const pre = [].concat(q.pre || []); if (pre.some(k => S.perfil.includes(k))) r[q.k] = 1; }); return r;
+}
+function renderQuiz() {
+  const q = RQ[rIdx];
+  $('#rBar').style.width = `${Math.round(rIdx / RQ.length * 100)}%`;
+  $('#rNum').textContent = `Pergunta ${rIdx + 1} de ${RQ.length}`;
+  $('#rPerg').innerHTML = q.q + (q.d ? `<small>${q.d}</small>` : "");
+  $('#rOpts').innerHTML = q.o.map(([t], i) => `<button class="ropt ${rResp[q.k] === i ? "on" : ""}" data-o="${i}">${t}</button>`).join("");
+  $('#rVoltar').style.visibility = rIdx ? "visible" : "hidden";
+}
+$('#rOpts').addEventListener('click', e => {
+  const b = e.target.closest('[data-o]'); if (!b) return;
+  rResp[RQ[rIdx].k] = +b.dataset.o;
+  if (rIdx < RQ.length - 1) { rIdx++; renderQuiz(); }
+  else { const c = rCalc(rResp); S.risco = {data: ymd(hoje()), carie: c.carie, gengiva: c.gengiva, fat: c.fat}; save(); renderRes(); }
+});
+$('#rVoltar').onclick = () => { if (rIdx) { rIdx--; renderQuiz(); } };
+function renderRes() {
+  const r = S.risco; $('#rQuiz').hidden = true; const box = $('#rRes'); box.hidden = false;
+  const areas = [["Cárie", r.carie, ["fluor","acucar","carie","seca","aparelho"]], ["Gengiva", r.gengiva, ["sangra","fio","mole","fumo","diab"]]];
+  const urg = r.fat.includes("ferida"), velha = r.fat.includes("ultima");
+  box.innerHTML = (urg ? `<div class="box a"><h3>Procure o dentista o quanto antes</h3><p style="margin:0">Feridas, manchas ou caroços na boca há mais de 15 dias precisam ser avaliados.</p><div class="wawrap">${waBtn('Olá! Vim pelo app da NatureOdonto e gostaria de agendar uma avaliação.')}</div></div>` : "") +
+    `<p class="hint">Resultado de ${dCurta(r.data)}</p>` +
+    areas.map(([nome, nv, ks]) => { const f = ks.filter(k => r.fat.includes(k));
+      return `<div class="card rcard"><div class="rtop"><h3>${nome}</h3><span class="st ${NCLS[nv]}">Risco ${NIVEL[nv]}</span></div>
+        <div class="meter" aria-hidden="true"><span class="${NCLS[nv]}" style="width:${[22, 60, 100][nv]}%"></span></div>
+        ${f.length ? `<b class="cuidt" style="margin-top:10px">Seus pontos de atenção</b><ul>${f.map(k => `<li>${RDICA[k]}</li>`).join("")}</ul>` : `<p style="margin:.6rem 0 0;color:var(--soft)">Ótimo! Continue com a rotina de escova, fio e revisões.</p>`}</div>`; }).join("") +
+    `<div class="card"><h3>E as revisões?</h3><p style="margin:.3rem 0 0;color:var(--soft)">${r.carie || r.gengiva ? "Com risco moderado ou alto, o dentista pode indicar revisões mais frequentes." : "Mesmo com risco baixo, as revisões encontram problemas no começo, quando ainda não doem."}${velha ? " Faz tempo da sua última consulta: que tal agendar?" : ""}</p>
+      <div class="wawrap">${waBtn('Olá! Vim pelo app da NatureOdonto e gostaria de agendar minha revisão.', 'Agendar pelo WhatsApp')}</div></div>
+    <div class="acts"><button class="btn ghost" id="rRefazer">Refazer o teste</button><a class="btn ghost" href="#inicio">Voltar ao início</a></div>
+    <p class="hint">Refaça o teste a cada 6 meses ou quando seus hábitos mudarem.</p>`;
+  $('#rRefazer').onclick = () => iniciarQuiz(true);
+}
+function iniciarQuiz(force) {
+  if (S.risco && !force) { renderRes(); return; }
+  rIdx = 0; rResp = rPre(); $('#rRes').hidden = true; $('#rQuiz').hidden = false; renderQuiz();
+}
+function renderRiscoCard() {
+  renderTiles(); if (!$('#cRisco')) return;
+  const r = S.risco;
+  $('#cRisco').innerHTML = `<div class="kick"><span class="ic i-o">${svg('shield')}</span>Meu risco</div>` + (r
+    ? `<div class="rchips"><span>Cárie: <span class="st ${NCLS[r.carie]}">${NIVEL[r.carie]}</span></span><span>Gengiva: <span class="st ${NCLS[r.gengiva]}">${NIVEL[r.gengiva]}</span></span></div><p class="hint" style="margin:6px 0 0">Teste feito em ${dCurta(r.data)}.</p><div class="acts"><a class="btn ghost sm" href="#risco">Ver resultado</a></div>`
+    : `<h3>Quais são seus pontos de atenção?</h3><p style="margin:.3rem 0 0;color:var(--soft)">Responda 12 perguntas rápidas sobre seus hábitos e veja seu risco de cárie e de problemas na gengiva.</p><div class="acts"><a class="btn" href="#risco">Fazer o teste</a></div>`);
+}
+
+/* ============ MINHA CADERNETA ============ */
+S.cad = S.cad || [];
+S.autos = S.autos || (S.auto ? [S.auto] : []);
+const TIPOS = [["revisao","Revisão"],["limpeza","Limpeza"],["gengiva","Avaliação da gengiva"],["tratamento","Tratamento"],["radio","Radiografia"],["urgencia","Urgência"]];
+const PROX = [[0,"Não informado"],[3,"3 meses"],[4,"4 meses"],[6,"6 meses"],[12,"1 ano"]];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dCurta = s => { const d = parseYmd(s); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`; };
+let cadTiposSel = [], cadProxSel = 0, apagarId = null;
+const ultima = tipo => S.cad.filter(e => !tipo || e.tipos.includes(tipo)).map(e => e.data).sort().pop();
+function proximas() {
+  return S.cad.filter(e => e.prox).map(e => ({quando: addMeses(parseYmd(e.data), e.prox), e})).filter(x => x.quando >= hoje()).sort((a, b) => a.quando - b.quando);
+}
+function renderCadCard() {
+  renderTiles(); if (!$('#cCad')) return;
+  const u = ultima(), n = S.cad.length;
+  $('#cCad').innerHTML = `<div class="kick"><span class="ic">${svg('book')}</span>Minha caderneta</div>` + (n
+    ? `<div class="mini"><div><small>Última consulta</small><b>${dCurta(u)}</b></div><div><small>Última limpeza</small><b>${ultima("limpeza") ? dCurta(ultima("limpeza")) : "—"}</b></div></div><div class="acts"><a class="btn ghost sm" href="#caderneta">Abrir caderneta</a></div>`
+    : `<h3>Sua caderneta de saúde bucal</h3><p style="margin:.3rem 0 0;color:var(--soft)">Registre suas consultas, limpezas e as orientações que recebeu. Tudo num só lugar.</p><div class="acts"><a class="btn" href="#caderneta">Começar</a></div>`);
+}
+function renderCad() {
+  const p = proximas()[0], f = s => s ? dCurta(s) : "Ainda não registrado";
+  $('#cadResumo').innerHTML = [
+    ["Última consulta", f(ultima())], ["Última limpeza", f(ultima("limpeza"))],
+    ["Última avaliação da gengiva", f(ultima("gengiva"))],
+    ["Próxima manutenção", p ? `${pad(p.quando.getDate())}/${pad(p.quando.getMonth()+1)}/${p.quando.getFullYear()}` : "Não informada"]
+  ].map(([t, v]) => `<div class="rbox"><small>${t}</small><b>${v}</b></div>`).join("");
+  // evolução
+  const h = hoje(); let dias = 0; const sem = [0,0,0,0];
+  for (let i = 0; i < 28; i++) { const d = new Date(h); d.setDate(d.getDate() - i); if (completo(ymd(d))) { dias++; sem[3 - Math.floor(i / 7)]++; } }
+  const meses6 = Array.from({length: 6}, (_, i) => { const d = new Date(h.getFullYear(), h.getMonth() - i, 1); return ymd(d).slice(0, 7); });
+  const autos = meses6.filter(m => S.autos.includes(m)).length;
+  const umAno = new Date(h); umAno.setFullYear(umAno.getFullYear() - 1);
+  const consultasAno = S.cad.filter(e => parseYmd(e.data) >= umAno).length;
+  $('#cadEvol').innerHTML = `
+    <div class="evo"><div><b>${dias} de 28</b><small>dias com a rotina completa nas últimas 4 semanas</small></div>
+      <div class="barras" role="img" aria-label="Dias com rotina completa por semana">${sem.map((n, i) => `<div><span style="height:${Math.round(n / 7 * 100)}%"></span><small>${["4ª","3ª","2ª","Esta"][i]}</small></div>`).join("")}</div></div>
+    <div class="evo2"><div><b>${autos} de 6</b><small>autoexames nos últimos 6 meses</small></div><div><b>${consultasAno}</b><small>${consultasAno === 1 ? "consulta registrada" : "consultas registradas"} no último ano</small></div></div>`;
+  // histórico
+  const lista = [...S.cad].sort((a, b) => b.data.localeCompare(a.data));
+  $('#cadHist').innerHTML = lista.length ? lista.map(e => `<div class="hist">
+      <div class="hd"><b>${dCurta(e.data)}</b><button class="linkbtn apagar" data-del="${esc(e.id)}">${apagarId === e.id ? "Toque de novo para apagar" : "Apagar"}</button></div>
+      <div class="tags">${e.tipos.map(t => `<span class="st ok">${esc((TIPOS.find(x => x[0] === t) || [t, t])[1])}</span>`).join(" ")}</div>
+      ${e.obs ? `<p>${esc(e.obs)}</p>` : ""}
+      ${e.prox ? `<small>Próximo retorno: ${(PROX.find(x => x[0] === e.prox) || [0, ""])[1]}</small>` : ""}
+    </div>`).join("")
+    : `<p class="hint">Nenhuma consulta registrada ainda. Toque em “Registrar consulta”.</p>`;
+}
+function renderCadForm() {
+  $('#cadTipos').innerHTML = TIPOS.map(([k, n]) => `<button class="chip ${cadTiposSel.includes(k) ? "on" : ""}" data-t="${k}" aria-pressed="${cadTiposSel.includes(k)}">${n}</button>`).join("");
+  $('#cadProx').innerHTML = PROX.map(([m, n]) => `<button class="chip ${m === cadProxSel ? "on" : ""}" data-p="${m}">${n}</button>`).join("");
+}
+$('#cadNovoBtn').onclick = () => { cadTiposSel = []; cadProxSel = 0; $('#cadData').value = ymd(hoje()); $('#cadData').max = ymd(hoje()); $('#cadObs').value = ""; $('#cadMsg').textContent = ""; renderCadForm(); $('#cadForm').hidden = false; $('#cadNovoBtn').hidden = true; $('#cadData').focus(); };
+$('#cadCancelar').onclick = () => { $('#cadForm').hidden = true; $('#cadNovoBtn').hidden = false; };
+$('#cadTipos').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const k = b.dataset.t; cadTiposSel = cadTiposSel.includes(k) ? cadTiposSel.filter(x => x !== k) : [...cadTiposSel, k]; renderCadForm(); });
+$('#cadProx').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; cadProxSel = +b.dataset.p; renderCadForm(); });
+$('#cadSalvar').onclick = () => {
+  const data = $('#cadData').value;
+  if (!data) { $('#cadMsg').textContent = "Escolha a data da consulta."; return; }
+  if (!cadTiposSel.length) { $('#cadMsg').textContent = "Marque o que foi feito na consulta."; return; }
+  S.cad.push({id: Date.now().toString(36), data, tipos: cadTiposSel, obs: $('#cadObs').value.trim().slice(0, 600), prox: cadProxSel});
+  // a revisão da tela inicial acompanha a consulta mais recente com retorno informado
+  if (cadProxSel && (!S.rev || !S.rev.last || data >= S.rev.last)) { S.rev = {last: data, meses: cadProxSel}; mesesSel = cadProxSel; }
+  save(); $('#cadForm').hidden = true; $('#cadNovoBtn').hidden = false; renderCad(); renderCadCard();
+};
+$('#cadHist').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  if (apagarId === b.dataset.del) { S.cad = S.cad.filter(x => x.id !== apagarId); apagarId = null; save(); }
+  else apagarId = b.dataset.del;
+  renderCad(); renderCadCard();
+});
+$('#cadCopiar').onclick = async () => {
+  const p = proximas()[0];
+  const linhas = ["Minha caderneta – NatureOdonto", `Última consulta: ${ultima() ? dCurta(ultima()) : "-"}`, `Última limpeza: ${ultima("limpeza") ? dCurta(ultima("limpeza")) : "-"}`, `Última avaliação da gengiva: ${ultima("gengiva") ? dCurta(ultima("gengiva")) : "-"}`, `Próxima manutenção: ${p ? `${pad(p.quando.getDate())}/${pad(p.quando.getMonth()+1)}/${p.quando.getFullYear()}` : "-"}`, "", "Histórico:",
+    ...[...S.cad].sort((a, b) => b.data.localeCompare(a.data)).map(e => `${dCurta(e.data)} – ${e.tipos.map(t => (TIPOS.find(x => x[0] === t) || [t, t])[1]).join(", ")}${e.obs ? ` – ${e.obs}` : ""}`)];
+  try { await navigator.clipboard.writeText(linhas.join("\n")); $('#cadCopMsg').textContent = "Resumo copiado. Agora é só colar onde quiser."; }
+  catch (err) { $('#cadCopMsg').textContent = "Não foi possível copiar neste navegador."; }
+};
 
 /* ============ 5. AUTOEXAME DO MÊS ============ */
 const AUTO = ["Lábios, por fora e por dentro","Gengiva, em cima e embaixo","Língua: em cima, embaixo e dos lados","Bochechas, por dentro","Céu da boca e embaixo da língua","Pescoço: apalpe procurando caroços"];
 const mesAtual = () => ymd(hoje()).slice(0, 7);
 function renderAuto() {
-  const feito = S.auto === mesAtual(), m = MES[hoje().getMonth()];
+  renderTiles(); if (!$('#cAuto')) return;
+  const feito = (S.autos || []).includes(mesAtual()) || S.auto === mesAtual(), m = MES[hoje().getMonth()];
   $('#cAuto').innerHTML = `<div class="kick"><span class="ic i-o">${svg('mirror')}</span>Autoexame do mês</div>` + (feito
     ? `<h3>Autoexame de ${m} feito</h3><p style="margin:.3rem 0 0;color:var(--soft)">Ótimo! No mês que vem, o app lembra você de novo.</p>`
     : `<h3>Já olhou sua boca em ${m}?</h3><p style="margin:.3rem 0 0;color:var(--soft)">Dois minutos com um espelho ajudam a perceber cedo qualquer mudança.</p><div class="acts"><a class="btn" href="#autoexame">Fazer agora</a></div>`);
 }
 $('#autoLista').innerHTML = AUTO.map(a => `<label class="check"><input type="checkbox">${a}</label>`).join("");
-$('#autoOk').onclick = () => { S.auto = mesAtual(); save(); renderAuto(); location.hash = "inicio"; };
+$('#autoOk').onclick = () => { S.auto = mesAtual(); S.autos = [...new Set([...(S.autos || []), mesAtual()])].slice(-24); save(); renderAuto(); location.hash = "inicio"; };
+
+
+/* ============ ESPAÇO INFANTIL ============ */
+const LEITE = [ // meses para nascer, anos para cair
+ {n:"Incisivo central", c:[8,12,6,7], b:[6,10,6,7]},
+ {n:"Incisivo lateral", c:[9,13,7,8], b:[10,16,7,8]},
+ {n:"Canino", c:[16,22,10,12], b:[17,23,9,12]},
+ {n:"1º molar", c:[13,19,9,11], b:[14,18,9,11]},
+ {n:"2º molar", c:[25,33,10,12], b:[23,31,10,12]}];
+const PERM = [ // anos para nascer
+ {n:"Incisivo central", c:[7,8], b:[6,7]},
+ {n:"Incisivo lateral", c:[8,9], b:[7,8]},
+ {n:"Canino", c:[11,12], b:[9,10]},
+ {n:"1º pré-molar", c:[10,11], b:[10,12]},
+ {n:"2º pré-molar", c:[10,12], b:[11,12]},
+ {n:"1º molar", c:[6,7], b:[6,7]},
+ {n:"2º molar", c:[12,13], b:[11,13]},
+ {n:"3º molar (siso)", c:[17,21], b:[17,21]}];
+let dentSel = "leite";
+const filhoSel = () => S.filhos[Math.min(S.filhoSel || 0, S.filhos.length - 1)];
+const idadeMeses = (nasc) => { if (nasc === undefined) { const f = filhoSel(); nasc = f && f.nasc; } if (!nasc) return null; const n = parseYmd(nasc), h = hoje(); let m = (h.getFullYear() - n.getFullYear()) * 12 + h.getMonth() - n.getMonth(); if (h.getDate() < n.getDate()) m--; return m < 0 ? null : m; };
+const noIntervalo = (a, x, y) => a !== null && a >= x && a <= y + 0.99;
+const idadeTxt = m => m < 24 ? `${m} ${m === 1 ? "mês" : "meses"}` : `${Math.floor(m / 12)} anos${m % 12 ? ` e ${m % 12} ${m % 12 === 1 ? "mês" : "meses"}` : ""}`;
+function faseDados(m) {
+  const a = m / 12, nasc = [], cai = [];
+  LEITE.forEach(d => { [["em cima", d.c], ["embaixo", d.b]].forEach(([l, v]) => { if (noIntervalo(m, v[0] - 1, v[1])) nasc.push(`${d.n.toLowerCase()} de leite ${l}`); if (noIntervalo(a, v[2], v[3])) cai.push(`${d.n.toLowerCase()} de leite ${l}`); }); });
+  PERM.forEach(d => { [["em cima", d.c], ["embaixo", d.b]].forEach(([l, v]) => { if (noIntervalo(a, v[0], v[1])) nasc.push(`${d.n.toLowerCase()} permanente ${l}`); }); });
+  return {nasc, cai};
+}
+function faseHtml(m) {
+  if (m === null) return "";
+  const {nasc, cai} = faseDados(m);
+  let txt;
+  if (m < 5) txt = "Os primeiros dentes costumam nascer por volta dos 6 meses, geralmente os da frente, embaixo. Enquanto isso, limpe a gengiva com gaze ou pano limpo umedecido em água.";
+  else if (nasc.length || cai.length) txt = (nasc.length ? `<b>Costumam nascer nesta fase:</b> ${nasc.join(", ")}.` : "") + (cai.length ? `<br><b>Costumam cair nesta fase:</b> ${cai.join(", ")}.` : "");
+  else if (m <= 72) txt = "Nesta fase, os 20 dentes de leite costumam estar todos na boca. Por volta dos 6 anos, começam a nascer os permanentes, primeiro os molares do fundo.";
+  else txt = "Nesta fase, a troca dos dentes segue seu ritmo. Mantenha as revisões para acompanhar a mordida.";
+  return `<div class="fase"><b class="idade">${idadeTxt(m)}</b><p>${txt}</p></div>`;
+}
+const nomeF = (f, i) => f.nome ? esc(f.nome) : `Criança ${i + 1}`;
+function filhosHtml(comFase) {
+  const lista = S.filhos.length ? S.filhos : [{nome: "", nasc: ""}];
+  return lista.map((f, i) => `<div class="filho" data-i="${i}">
+      <div class="fhead"><b>${nomeF(f, i)}</b>${lista.length > 1 ? `<button class="linkbtn" data-rm="${i}">Remover</button>` : ""}</div>
+      <label class="f" for="fNome${i}">Nome ou apelido <span class="opc">(opcional)</span></label><input type="text" id="fNome${i}" data-nome="${i}" value="${esc(f.nome || "")}" maxlength="30" autocomplete="off">
+      <label class="f" for="fNasc${i}">Data de nascimento</label><input type="date" id="fNasc${i}" data-nasc="${i}" value="${f.nasc || ""}" max="${ymd(hoje())}">
+      ${comFase ? `<div class="ffase" aria-live="polite">${faseHtml(idadeMeses(f.nasc || ""))}</div>` : ""}</div>`).join("") +
+    `<button class="btn ghost sm" data-add="1">+ Adicionar outra criança</button>`;
+}
+function renderFilhosEm(box) { box.innerHTML = filhosHtml(box.dataset.modo === "inf"); }
+function aposFilhos() { if (location.hash === "#infantil") renderErup(); }
+document.addEventListener('click', e => {
+  const box = e.target.closest('.filhos'); if (!box) return;
+  const add = e.target.closest('[data-add]'), rm = e.target.closest('[data-rm]');
+  if (add) { if (!S.filhos.length) S.filhos.push({nome: "", nasc: ""}); S.filhos.push({nome: "", nasc: ""}); save(); renderFilhosEm(box); const n = box.querySelectorAll('[data-nome]'); n[n.length - 1].focus(); aposFilhos(); }
+  if (rm) { S.filhos.splice(+rm.dataset.rm, 1); S.filhoSel = 0; save(); renderFilhosEm(box); aposFilhos(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.closest || !t.closest('.filhos')) return;
+  const i = +(t.dataset.nome ?? t.dataset.nasc); if (isNaN(i)) return;
+  while (S.filhos.length <= i) S.filhos.push({nome: "", nasc: ""});
+  if (t.dataset.nome !== undefined) { S.filhos[i].nome = t.value.trim(); save(); const hd = t.closest('.filho').querySelector('.fhead b'); hd.innerHTML = nomeF(S.filhos[i], i); aposFilhos(); return; }
+  S.filhos[i].nasc = t.value || ""; save();
+  const ff = t.closest('.filho').querySelector('.ffase'); if (ff) ff.innerHTML = faseHtml(idadeMeses(S.filhos[i].nasc));
+  aposFilhos();
+});
+function renderFase() { const b = $('#infFilhos'); if (b) renderFilhosEm(b); }
+function renderErup() {
+  $('#dentTab').innerHTML = [["leite","Dentes de leite (20)"],["perm","Dentes permanentes (32)"]].map(([k, n]) => `<button class="chip ${k === dentSel ? "on" : ""}" data-d="${k}">${n}</button>`).join("");
+  const comData = S.filhos.map((f, i) => [f, i]).filter(([f]) => f.nasc);
+  if (comData.length && !comData.some(([, i]) => i === (S.filhoSel || 0))) S.filhoSel = comData[0][1];
+  $('#dentQuem').innerHTML = comData.length > 1 ? `<span class="hint" style="margin:0 6px 0 0">Destacar a fase de:</span>` + comData.map(([f, i]) => `<button class="chip ${i === (S.filhoSel || 0) ? "on" : ""}" data-q="${i}">${nomeF(f, i)}</button>`).join("") : "";
+  const m = idadeMeses(), a = m === null ? null : m / 12;
+  const fx = (x, y, u) => `${x} a ${y} ${u}`;
+  $('#erup').innerHTML = (dentSel === "leite" ? LEITE.map(d => {
+      const ag = [d.c, d.b].some(v => noIntervalo(m, v[0] - 1, v[1]) || noIntervalo(a, v[2], v[3]));
+      return `<div class="row erow ${ag ? "agora" : ""}"><span class="tx"><b>${d.n}${ag ? ' <span class="st perto">nesta fase</span>' : ""}</b><small><b class="lado">Em cima:</b> nasce ${fx(d.c[0], d.c[1], "meses")} · cai ${fx(d.c[2], d.c[3], "anos")}</small><small><b class="lado">Embaixo:</b> nasce ${fx(d.b[0], d.b[1], "meses")} · cai ${fx(d.b[2], d.b[3], "anos")}</small></span></div>`; })
+    : PERM.map(d => {
+      const ag = [d.c, d.b].some(v => noIntervalo(a, v[0], v[1]));
+      return `<div class="row erow ${ag ? "agora" : ""}"><span class="tx"><b>${d.n}${ag ? ' <span class="st perto">nesta fase</span>' : ""}</b><small><b class="lado">Em cima:</b> nasce ${fx(d.c[0], d.c[1], "anos")}</small><small><b class="lado">Embaixo:</b> nasce ${fx(d.b[0], d.b[1], "anos")}</small></span></div>`; })).join("");
+}
+$('#dentTab').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; dentSel = b.dataset.d; renderErup(); });
+$('#dentQuem').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; S.filhoSel = +b.dataset.q; save(); const m = idadeMeses(); dentSel = m !== null && m >= 72 ? "perm" : "leite"; renderErup(); });
+const INF = [
+ {g:"Alimentação", ic:"heart", it:[
+  ["Até os 6 meses","Só leite materno, sem água, chá ou outros leites. A amamentação pode continuar até os 2 anos ou mais."],
+  ["Sem açúcar até os 2 anos","Nada de açúcar, mel, achocolatado, bolachas e doces. O mel também conta como açúcar."],
+  ["Suco","O ideal é não oferecer antes de 1 ano. Prefira a fruta, que tem mais fibras."],
+  ["Mamadeira na hora de dormir","Leite adoçado, suco ou chá na mamadeira para dormir ficam parados nos dentes e causam cárie."],
+  ["Depois dos 2 anos","Doces de vez em quando e junto com as refeições, não ao longo do dia. Água como bebida principal."],
+  ["Lancheira","Frutas, legumes, queijo e água. Evite biscoito recheado, salgadinho e refrigerante."]]},
+ {g:"Higiene", ic:"check", it:[
+  ["Antes dos dentes","Limpe a gengiva com gaze ou pano limpo umedecido em água."],
+  ["Desde o primeiro dente","Escove 2 vezes ao dia com creme dental com flúor (1.000 a 1.500 ppm). A escovação da noite é a mais importante."],
+  ["Quantidade de creme dental","Um grão de arroz até os 3 anos. Uma ervilha dos 3 aos 6 anos."],
+  ["Quem escova","Até os 6 ou 7 anos, um adulto escova ou ajuda. Depois, continue conferindo."],
+  ["Fio dental","Comece assim que os dentes encostarem um no outro."],
+  ["Escova","Infantil, macia e de cabeça pequena. Cada um com a sua, trocada a cada 3 meses."]]},
+ {g:"Quando os dentes nascem", ic:"spark", it:[
+  ["Sinais comuns","Baba, vontade de morder, irritação e, às vezes, um pouco de febre baixa."],
+  ["Não é da dentição","Febre alta, diarreia ou criança abatida precisam de avaliação do pediatra."],
+  ["Para aliviar","Massageie a gengiva com o dedo limpo ou ofereça um mordedor gelado da geladeira, não do congelador."],
+  ["Evite","Pomadas e géis anestésicos para a gengiva, e colares ou pulseiras de âmbar: não são seguros para bebês."]]},
+ {g:"Hábitos e consultas", ic:"shield", it:[
+  ["Primeira consulta","Quando nasce o primeiro dente, ou até o primeiro aniversário."],
+  ["Chupeta e dedo","Com o tempo, podem mudar a posição dos dentes. O ideal é largar até por volta dos 3 anos. Nunca molhe a chupeta em açúcar ou mel."],
+  ["Respiração pela boca","Ronco, boca sempre aberta ou respiração pela boca: vale avaliar com o pediatra e o dentista."],
+  ["Dente de leite com cárie","Precisa de tratamento: causa dor e pode prejudicar o dente permanente."],
+  ["Selante e flúor","No consultório, protegem os dentes de trás contra a cárie."],
+  ["Pancada no dente","Procure o dentista. Dente de leite que caiu não deve ser colocado de volta."]]}
+];
+$('#infDicas').innerHTML = `<h3 class="grp">Dicas para cada fase</h3><p class="hint" style="margin:0 0 6px">Toque em um tema para abrir.</p>` + INF.map((g, i) => grupo(g.g, g.ic, g.it, i === 0)).join("") +
+  `<div class="acts"><a class="btn ghost sm" href="#t-criancas">Selante e flúor</a><a class="btn ghost sm" href="#urgencia">Urgências</a></div>`;
+
+
+/* ============ FERRAMENTAS (tela inicial) ============ */
+function renderTiles() {
+  const el = $('#tiles'); if (!el) return;
+  const autoOk = (S.autos || []).includes(mesAtual()) || S.auto === mesAtual();
+  const kids = S.perfil.includes("criancas");
+  const T6 = [
+    ["caderneta", "book", "", "Minha caderneta", S.cad && S.cad.length ? `Última consulta: ${dCurta(ultima())}` : "Registre suas consultas"],
+    ["risco", "shield", "i-o", "Meu risco", S.risco ? `Cárie ${NIVEL[S.risco.carie]} · Gengiva ${NIVEL[S.risco.gengiva]}` : "Teste de 2 minutos"],
+    ["autoexame", "mirror", "i-o", "Autoexame", autoOk ? "Feito este mês ✓" : "Pendente este mês", !autoOk],
+    ["fiz", "spark", "", "Acabei de fazer…", "Orientações rápidas"],
+    kids ? ["saber", "spark", "i-o", "Mitos e verdades", "Teste o que você sabe"] : ["infantil", "kid", "i-o", "Espaço infantil", "Dentes e dicas para crianças"],
+    ["urgencia", "alert", "i-a", "Urgências", "O que fazer agora"]];
+  el.innerHTML = T6.map(([h, ic, cls, t, s, dot]) => `<a class="tile" href="#${h}"><span class="ic ${cls}">${svg(ic)}${dot ? '<i class="dot"></i>' : ""}</span><b>${t}</b><small>${s}</small></a>`).join("");
+}
+function renderKids() {
+  const c = $('#cKids'); if (!S.perfil.includes("criancas")) { c.hidden = true; return; }
+  c.hidden = false;
+  const comData = S.filhos.map((f, i) => [f, i]).filter(([f]) => f.nasc);
+  const linha = (f, i) => { const m = idadeMeses(f.nasc); if (m === null) return ""; const d = faseDados(m);
+    const s = d.nasc.length ? `costumam nascer ${d.nasc.length} ${d.nasc.length === 1 ? "dente" : "dentes"}` : d.cai.length ? `costumam cair ${d.cai.length} ${d.cai.length === 1 ? "dente" : "dentes"} de leite` : "veja o que esperar";
+    return `<li><b>${nomeF(f, i)}</b>, ${idadeTxt(m)}: ${s}.</li>`; };
+  const txt = comData.length ? `<ul class="klist">${comData.map(([f, i]) => linha(f, i)).join("")}</ul>` : `<p style="margin:.3rem 0 0;color:var(--soft)">Calendário dos dentes, alimentação, escovação e hábitos para cada fase.</p>`;
+  c.innerHTML = `<div class="kick"><span class="ic i-o">${svg('kid')}</span>Espaço infantil</div><h3>Para quem tem criança em casa</h3>${txt}
+    <div class="acts"><a class="btn sm" href="#infantil">Abrir Espaço infantil</a>${comData.length ? "" : `<a class="btn ghost sm" href="#infantil">Informar idade</a>`}</div>`;
+}
+
+/* ============ DATA: DIGITAR OU ESCOLHER NO CALENDÁRIO ============ */
+const VAL = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+function br(v) { return v ? v.split("-").reverse().join("/") : ""; }
+function mascara(s) { const d = s.replace(/\D/g, "").slice(0, 8); return d.length > 4 ? `${d.slice(0,2)}/${d.slice(2,4)}/${d.slice(4)}` : d.length > 2 ? `${d.slice(0,2)}/${d.slice(2)}` : d; }
+function enhanceDate(inp) {
+  if (inp.dataset.enh) return; inp.dataset.enh = "1";
+  const wrap = document.createElement('div'); wrap.className = "dfield";
+  const txt = document.createElement('input');
+  txt.type = "text"; txt.inputMode = "numeric"; txt.placeholder = "dd/mm/aaaa"; txt.maxLength = 10; txt.autocomplete = "off";
+  if (inp.id) { txt.id = inp.id + "_t"; const lab = document.querySelector(`label[for="${inp.id}"]`); if (lab) lab.htmlFor = txt.id; }
+  txt.setAttribute('aria-label', "Data no formato dia, mês e ano");
+  const btn = document.createElement('span'); btn.className = "dcal"; btn.innerHTML = svg('cal'); btn.title = "Abrir calendário";
+  const msg = document.createElement('small'); msg.className = "derr"; msg.hidden = true;
+  inp.parentNode.insertBefore(wrap, inp); wrap.append(txt, btn); btn.appendChild(inp); wrap.after(msg);
+  inp.tabIndex = -1; inp.setAttribute('aria-hidden', 'true');
+  const sync = () => { txt.value = br(VAL.get.call(inp)); txt.classList.remove('bad'); msg.hidden = true; };
+  Object.defineProperty(inp, 'value', {get() { return VAL.get.call(this); }, set(v) { VAL.set.call(this, v); sync(); }, configurable: true});
+  sync();
+  const fire = () => { inp.dispatchEvent(new Event('input', {bubbles: true})); inp.dispatchEvent(new Event('change', {bubbles: true})); };
+  const erro = t => { txt.classList.add('bad'); msg.textContent = t; msg.hidden = false; };
+  txt.addEventListener('input', () => {
+    const pos = txt.value.length; txt.value = mascara(txt.value);
+    const d = txt.value.replace(/\D/g, "");
+    if (!d.length) { if (VAL.get.call(inp)) { VAL.set.call(inp, ""); fire(); } msg.hidden = true; txt.classList.remove('bad'); return; }
+    if (d.length < 8) { msg.hidden = true; txt.classList.remove('bad'); return; }
+    const dd = +d.slice(0,2), mm = +d.slice(2,4), yy = +d.slice(4), dt = new Date(yy, mm - 1, dd);
+    if (yy < 1900 || dt.getMonth() !== mm - 1 || dt.getDate() !== dd) return erro("Data inválida. Confira dia, mês e ano.");
+    const v = ymd(dt);
+    if (inp.max && v > inp.max) return erro("A data não pode ser no futuro.");
+    txt.classList.remove('bad'); msg.hidden = true; VAL.set.call(inp, v); fire();
+  });
+  txt.addEventListener('blur', () => { if (txt.value && txt.value.replace(/\D/g, "").length < 8) erro("Digite a data completa: dia, mês e ano (ex.: 05/03/2021)."); });
+  inp.addEventListener('change', e => { if (e.isTrusted) sync(); });
+  btn.addEventListener('click', e => { if (e.target === inp) { try { inp.showPicker(); } catch (x) {} return; } try { inp.showPicker(); } catch (x) { inp.focus(); inp.click(); } });
+}
+document.querySelectorAll('input[type=date]').forEach(enhanceDate);
+new MutationObserver(() => document.querySelectorAll('input[type=date]:not([data-enh])').forEach(enhanceDate)).observe(document.body, {childList: true, subtree: true});
 
 /* ============ CURIOSIDADE DO DIA ============ */
 const di = Math.floor(Date.now() / 864e5) % T.length;
@@ -740,16 +1399,47 @@ function renderLista() {
 }
 $('#cats').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; catSel = b.dataset.c; renderLista(); });
 $('#busca').addEventListener('input', renderLista);
+/* ============ ILUSTRAÇÕES (arquivos na pasta images/ do GitHub) ============
+   Se o arquivo ainda não existir, o espaço some sozinho: nada de imagem quebrada. */
+const ILU = {
+  sorriso:   ["images/home/sorriso-saudavel.webp", "Sorriso saudável", "16/10"],
+  escovacao: ["images/higiene/escovacao.webp", "Escova e creme dental", "16/9"],
+  fio:       ["images/higiene/fio-dental.webp", "Uso do fio dental", "16/9"],
+  carie:     ["images/prevencao/carie.webp", "Como a cárie avança no dente", "16/9"],
+  gengivite: ["images/prevencao/gengivite.webp", "Gengiva saudável e gengiva inflamada", "16/9"],
+  prevencao: ["images/prevencao/prevencao.webp", "Itens de cuidado com a boca", "16/9"],
+  implante:  ["images/tratamentos/implante.webp", "Implante dentário", "16/9"],
+  aparelho:  ["images/tratamentos/aparelho.webp", "Dentes com aparelho ortodôntico", "16/9"],
+  clareamento:["images/tratamentos/clareamento.webp", "Escala de cor dos dentes", "16/9"],
+  protese:   ["images/tratamentos/protese.webp", "Prótese dentária", "16/9"],
+  bruxismo:  ["images/tratamentos/bruxismo.webp", "Mandíbula e músculos da mastigação", "16/9"],
+  infantil:  ["images/infantil/escovacao-infantil.webp", "Criança escovando os dentes", "16/9"]
+};
+const ILU_T = {limpeza:"gengivite", restauracao:"carie", implante:"implante", aparelho:"aparelho", clareamento:"clareamento", protese:"protese", placa:"bruxismo", criancas:"infantil"};
+function iluminar(raiz) {
+  (raiz || document).querySelectorAll('[data-ilu]:not([data-ok])').forEach(el => {
+    const d = ILU[el.dataset.ilu]; el.dataset.ok = "1"; if (!d) { el.remove(); return; }
+    const img = new Image(); img.alt = d[1]; img.decoding = "async"; img.loading = el.closest('.hero') ? "eager" : "lazy";
+    el.className = "ilu-wait";
+    img.onload = () => { el.className = "ilu"; el.style.aspectRatio = d[2]; };
+    img.onerror = () => el.remove();
+    img.src = d[0]; el.appendChild(img);
+  });
+}
+new MutationObserver(() => iluminar()).observe(document.body, {childList: true, subtree: true});
+iluminar();
+
 function renderDetalhe(id) {
   const t = T.find(x => x.id === id); if (!t) return false;
   $('#v-detalhe').innerHTML = `
     <button class="back" id="dBack">‹ Voltar</button>
     <div class="dhead"><span class="ic ${t.cor === "o" ? "i-o" : ""}">${svg(t.ic)}</span><h2 style="margin:0">${t.nome}</h2></div>
     <p class="lead">${t.resumo}</p>
+    ${ILU_T[t.id] ? `<div data-ilu="${ILU_T[t.id]}"></div>` : ""}
     <div class="sec"><h3>Como funciona</h3>${t.func.map(p => `<p style="margin:.2rem 0 .7rem">${p}</p>`).join("")}</div>
     ${t.evitar.length ? `<div class="sec"><h3>O que evitar</h3><ul>${li(t.evitar)}</ul></div>` : ""}
     <div class="sec" style="border-bottom:0"><h3>No dia a dia</h3><ul>${li(t.dia)}</ul></div>
-    ${t.alerta.length ? `<div class="box a"><h3>Procure o dentista se notar</h3><ul>${li(t.alerta)}</ul></div>` : ""}
+    ${t.alerta.length ? `<div class="box a"><h3>Procure o dentista se notar</h3><ul>${li(t.alerta)}</ul><div class="wawrap">${waBtn('Olá! Vim pelo app da NatureOdonto e gostaria de agendar uma avaliação.')}</div></div>` : ""}
     <div class="box o"><h3>Você sabia?</h3><p style="margin:0">${t.curio}</p></div>
     <p class="note">Cada caso é único. Siga sempre as orientações do seu dentista.</p>`;
   $('#dBack').onclick = () => history.length > 1 ? history.back() : (location.hash = "tratamentos");
@@ -757,8 +1447,24 @@ function renderDetalhe(id) {
 }
 
 /* ============ PREVENÇÃO, SAÚDE, SABER, URGÊNCIA ============ */
-$('#listaPrev').innerHTML = PREV.map(g => `<h3 class="grp">${g.g}</h3><div class="hig">${g.it.map(x => `<div class="row"><span class="ic">${svg(g.ic)}</span><span class="tx"><b>${x[0]}</b><small>${x[1]}</small></span></div>`).join("")}</div>`).join("");
-$('#listaSaude').innerHTML = SAUDE.map(s => `<div class="sec"><h3><span class="ic" style="width:38px;height:38px">${svg(s.ic)}</span>${s.t}</h3><p style="margin:.2rem 0 .6rem">${s.txt}</p><ul>${li(s.cuid)}</ul></div>`).join("");
+$('#listaPrev').innerHTML = `<p class="hint" style="margin:14px 0 6px">Toque em um tema para abrir.</p>` + PREV.map((g, i) => grupo(g.g, g.ic, g.it, i === 0)).join("");
+/* Cada tema de Saúde ligado a uma pergunta do perfil */
+const SAUDE_P = {diabetes:["diabetes"], gestacao:["gestacao"], menopausa:["menopausa"], coracao:["coracao"], apneia:["apneia"], idosos:["idade65","dificuldade"], cigarro:["fumo"], alcool:["alcool"], "boca-seca":["bocaseca","remedios"], osteoporose:["osteoporose"], cancer:["cancer"], refluxo:["refluxo"]};
+const noPerfil = s => (SAUDE_P[s.id] || []).some(k => S.perfil.includes(k));
+function renderSaude() {
+  const abertos = [...document.querySelectorAll('#listaSaude details[open]')].map(d => d.id);
+  const meus = SAUDE.filter(noPerfil), outros = SAUDE.filter(s => !noPerfil(s));
+  const item = s => { const ks = SAUDE_P[s.id] || [], mine = noPerfil(s);
+    return `<details class="acc ${mine ? "meu" : ""}" id="s-${s.id}" ${abertos.includes("s-" + s.id) ? "open" : ""}><summary><span class="ic">${svg(s.ic)}</span><span class="tx"><b>${s.t}</b>${mine ? '<span class="st ok">No seu perfil</span>' : ""}</span><span class="chev" aria-hidden="true">›</span></summary><div class="accb"><p style="margin:0 0 .6rem">${s.txt}</p><b class="cuidt">Cuidados</b><ul>${li(s.cuid)}</ul>
+      <div class="sperg"><b>Isso se aplica a você?</b>${ks.map(k => `<label class="check"><input type="checkbox" data-sp="${k}" ${S.perfil.includes(k) ? "checked" : ""}>${nomeP(k)}</label>`).join("")}<small>Fica salvo no seu perfil, só neste celular.</small></div></div></details>`; };
+  $('#listaSaude').innerHTML = (meus.length ? `<h3 class="grp">No seu perfil</h3>${meus.map(item).join("")}<h3 class="grp">Outros temas</h3>` : `<p class="hint" style="margin:0 0 6px">Toque em um tema para abrir. Dentro de cada um, marque se ele se aplica a você.</p>`) + outros.map(item).join("");
+}
+$('#listaSaude').addEventListener('change', e => {
+  const k = e.target.dataset.sp; if (!k) return;
+  if (k === "idade65") setIdade(e.target.checked ? "65mais" : undefined);
+  else S.perfil = e.target.checked ? [...S.perfil, k] : S.perfil.filter(x => x !== k);
+  save(); renderSaude();
+});
 $('#facts').innerHTML = FATOS.map(f => `<div class="fact"><b>${f[0]}</b>${f[1]}</div>`).join("");
 const fs = $('#facts');
 $('#fPrev').onclick = () => fs.scrollBy({left: -fs.clientWidth * .8, behavior: 'smooth'});
@@ -808,21 +1514,31 @@ setFs(S.fs || 17);
 $('#fsUp').onclick = () => setFs(S.fs + 2); $('#fsDown').onclick = () => setFs(S.fs - 2);
 
 /* ============ NAVEGAÇÃO ============ */
-const NAV = {inicio:"inicio",revisao:"inicio",perfil:"inicio",autoexame:"inicio",tratamentos:"tratamentos",detalhe:"tratamentos",prevencao:"prevencao",cuidados:"prevencao",saber:"inicio",urgencia:"inicio",saude:"saude",contato:"contato"};
+const NAV = {inicio:"inicio",revisao:"inicio",perfil:"perfil",autoexame:"inicio",tratamentos:"tratamentos",detalhe:"tratamentos",prevencao:"prevencao",cuidados:"prevencao",saber:"inicio",urgencia:"inicio",infantil:"inicio",caderneta:"inicio",risco:"inicio",boasvindas:"inicio",fiz:"inicio",saude:"saude",contato:"contato"};
 function route() {
   let v = (location.hash || "#inicio").slice(1);
   if (v.startsWith("t-")) v = renderDetalhe(v.slice(2)) ? "detalhe" : "tratamentos";
+  let alvo = null; if (v.startsWith("s-")) { alvo = v; v = "saude"; }
+  if (v === "cRotina") { alvo = "cRotina"; v = "inicio"; }
   if (!document.getElementById("v-" + v)) v = "inicio";
   if (v === "revisao") renderRevForm();
   if (v === "perfil") renderPerfilForm();
+  if (v === "saude") renderSaude();
+  if (v === "infantil") { const m = idadeMeses(); if (m !== null && m >= 72) dentSel = "perm"; renderFase(); renderErup(); }
   if (v === "autoexame") document.querySelectorAll('#autoLista input').forEach(i => i.checked = false);
-  if (v === "inicio") { renderRev(); renderRotina(); renderPerfilCard(); renderAuto(); }
+  if (v === "inicio") { renderGuia(); renderRev(); renderRotina(); renderKids(); renderPerfilCard(); renderTiles(); }
+  if (v === "boasvindas") { if (!document.getElementById("v-boasvindas").classList.contains("on")) { wStep = 0; wRev = {data: (S.rev && S.rev.last) || "", meses: (S.rev && S.rev.meses) || 6}; } renderWiz(); }
+  document.body.classList.toggle("wizmode", v === "boasvindas");
+  if (v === "risco") iniciarQuiz(false);
+  if (v === "caderneta") { apagarId = null; $("#cadForm").hidden = true; $("#cadNovoBtn").hidden = false; renderCad(); }
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === "v-" + v));
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === NAV[v]));
   window.scrollTo(0, 0);
+  if (alvo) { const el = document.getElementById(alvo); if (el) el.open = true; if (el) setTimeout(() => el.scrollIntoView({block: "start"}), 30); }
 }
 renderLista();
 addEventListener('hashchange', route);
+if (!S.onb && (!location.hash || location.hash === "#inicio")) { try { history.replaceState(null, "", "#boasvindas"); } catch (e) { location.hash = "boasvindas"; } }
 route();
 }
 </script>
