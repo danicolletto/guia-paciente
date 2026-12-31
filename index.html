@@ -295,10 +295,26 @@ body.wizmode .top .fsbtn.pbtn{visibility:hidden}
 /* comparar aparelhos */
 .compara{margin:14px 0 18px;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
 .compara .chips{margin:0 0 12px}
-.cfoto{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#f3f7f2}
-.cfoto img{display:block;width:100%;height:100%;object-fit:cover;object-position:82% 45%}
+.compara.corte .cfoto{aspect-ratio:4/3}
+.cfoto{border-radius:16px;overflow:hidden;background:#f3f7f2}
+.cfoto img{display:block;width:100%;height:100%;object-fit:cover}
+.compara.corte .cfoto img{object-position:82% 45%}
 .ctxt{margin-top:12px}
 .ctxt p{margin:0 0 .5rem}
+/* legendas sob a imagem */
+.ilu+.leg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:-8px 0 18px}
+.leg div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.leg b{display:flex;align-items:center;gap:6px;font:700 .88rem/1.2 Quicksand,sans-serif}
+.leg b span{flex:0 0 20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--verde);color:#fff;font-size:.72rem}
+.leg small{display:block;color:var(--soft);font-size:.8rem;line-height:1.3;margin-top:4px}
+.ilu+.leg.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.accb .ilu{margin-top:4px}
+.cgrupo{margin:0 0 8px}
+.cgrupo>small{display:block;font-weight:700;color:var(--ouro);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;margin:0 0 4px}
+.cgrupo .chips{margin:0}
+.compara .cgrupo:last-of-type{margin-bottom:12px}
+.compara:not(.corte) .cfoto{aspect-ratio:16/9}
+.compara:not(.corte) .cfoto img{object-position:center}
 
 </style>
 </head>
@@ -662,13 +678,13 @@ const T = [
   dia:["O dente embaixo da peça pode ter cárie: capriche na escova e no fio junto à gengiva.","Se range os dentes à noite, use a placa."],
   alerta:["Peça solta, lascada ou dolorida.","Gengiva inflamada ao redor da peça."],
   curio:"As lentes de contato dental têm cerca de meio milímetro de espessura."},
- {id:"protese",cat:"Próteses e estética",ic:"denture",cor:"r",nome:"Prótese removível e dentadura",
-  resumo:"Substitui vários dentes e pode ser tirada da boca para limpar.",
-  func:["A dentadura substitui todos os dentes de cima ou de baixo. A prótese parcial substitui alguns.",
-   "Existem tipos diferentes: com grampos de metal, flexível, presa em implantes e de PEEK (material mais novo). A escolha é feita com o dentista.",
-   "A adaptação leva algumas semanas. No começo, é normal estranhar a fala e salivar mais."],
-  evitar:["Dormir com a prótese, salvo orientação do dentista.","Ajustar ou colar a prótese em casa.","Lavar com creme dental comum, água quente ou água sanitária."],
-  dia:["Tire e lave a prótese depois das refeições, com escova própria e sabão neutro.","Fora da boca, guarde num pote com água.","Escove também a gengiva e a língua.","Faça revisão pelo menos uma vez por ano."],
+ {id:"protese",cat:"Próteses e estética",ic:"denture",cor:"r",nome:"Próteses",
+  resumo:"Substituem dentes perdidos. Algumas saem da boca para limpar; outras ficam fixas.",
+  func:["As removíveis saem da boca para limpar. As fixas ficam presas em dentes ou em implantes. Toque nos tipos acima para comparar.",
+   "A escolha é feita com o dentista, conforme o caso de cada pessoa.",
+   "Nas removíveis, a adaptação leva algumas semanas. No começo, é normal estranhar a fala e salivar mais."],
+  evitar:["Dormir com a prótese removível, salvo orientação do dentista.","Ajustar ou colar a prótese em casa.","Lavar a removível com creme dental comum, água quente ou água sanitária."],
+  dia:["Removível: tire e lave depois das refeições, com escova própria e sabão neutro. Fora da boca, guarde num pote com água.","Fixa: escove como os dentes e use fio ou escovinhas próprias por baixo e ao redor.","Escove também a gengiva e a língua.","Faça revisão pelo menos uma vez por ano."],
   alerta:["Feridas que não saram em 2 semanas.","Prótese quebrada ou frouxa."],
   curio:"Com o tempo, o osso da boca vai diminuindo e a gengiva muda de forma. Emagrecer ou perder massa muscular também altera o encaixe. Por isso a prótese precisa de ajustes e tem tempo de vida: em geral, deve ser trocada a cada 5 a 7 anos, conforme avaliação do dentista."},
  {id:"clareamento",cat:"Próteses e estética",ic:"sun",cor:"o",nome:"Clareamento dental",
@@ -839,7 +855,7 @@ $('#urgWa').innerHTML = 'Avise a clínica: ' + waBtn('Olá! Vim pelo app da Natu
 
 
 /* ============ BLOCOS QUE ABREM E FECHAM ============ */
-const grupo = (titulo, ic, itens, aberto) => `<details class="acc" ${aberto ? "open" : ""}><summary><span class="ic">${svg(ic)}</span><span class="tx"><b>${titulo}</b><small>${itens.length} dicas</small></span><span class="chev" aria-hidden="true">›</span></summary><div class="accb">${itens.map(x => `<div class="dica"><b>${x[0]}</b><p>${x[1]}</p></div>`).join("")}</div></details>`;
+const grupo = (titulo, ic, itens, aberto, ilu) => `<details class="acc" ${aberto ? "open" : ""}><summary><span class="ic">${svg(ic)}</span><span class="tx"><b>${titulo}</b><small>${itens.length} dicas</small></span><span class="chev" aria-hidden="true">›</span></summary><div class="accb">${ilu ? `<div data-ilu="${ilu}"></div>` : ""}${itens.map(x => `<div class="dica"><b>${x[0]}</b><p>${x[1]}</p></div>`).join("")}</div></details>`;
 
 /* ============ CONVITE PARA O PERFIL ============ */
 function renderGuia() {
@@ -1411,14 +1427,14 @@ $('#busca').addEventListener('input', renderLista);
 const ILU = {
   sorriso:   ["images/home/sorriso-saudavel.webp", "Sorriso saudável", "16/10"],
   escovacao: ["images/higiene/escovacao.webp", "Escova e creme dental", "16/9"],
-  fio:       ["images/higiene/fio-dental.webp", "Uso do fio dental", "16/9"],
-  carie:     ["images/prevencao/carie.webp", "Como a cárie avança no dente", "16/9"],
-  gengivite: ["images/prevencao/gengivite.webp", "Gengiva saudável e gengiva inflamada", "16/9"],
+  fio:       ["images/higiene/fio-dental.webp", "Fio dental abraçando a lateral do dente em forma de C, visto de cima", "16/9", [["Abrace o dente em C","Deslize o fio para cima e para baixo, até a gengiva."],["Depois, o vizinho","Faça o C no outro dente, no mesmo espaço."]]],
+  carie:     ["images/prevencao/carie.webp", "Como a cárie avança no dente, em três etapas", "16/9", [["Mancha branca","O começo. Com flúor e cuidados, pode parar."],["No esmalte","Abre um pequeno buraco. Precisa de avaliação."],["Na dentina","Avança mais rápido. Precisa de restauração."]]],
+  gengivite: ["images/prevencao/gengivite.webp", "Comparação: à esquerda, gengiva saudável; à direita, gengivite", "16/9", [["Gengiva saudável","Rosada, firme e não sangra."],["Gengivite","Vermelha, inchada e sangra fácil. Com limpeza e cuidados, costuma melhorar."]]],
   prevencao: ["images/prevencao/prevencao.webp", "Itens de cuidado com a boca", "16/9"],
   implante:  ["images/tratamentos/implante.webp", "Implante dentário", "16/9"],
-  clareamento:["images/tratamentos/clareamento.webp", "Escala de cor dos dentes", "16/9"],
+  clareamento:["images/tratamentos/clareamento.webp", "Dentista comparando a cor dos dentes com uma escala de cor", "16/9"],
   protese:   ["images/tratamentos/protese.webp", "Prótese dentária", "16/9"],
-  bruxismo:  ["images/tratamentos/bruxismo.webp", "Mandíbula e músculos da mastigação", "16/9"],
+  bruxismo:  ["images/tratamentos/bruxismo.webp", "Sorriso com placa transparente encaixada nos dentes de cima", "16/9"],
   infantil:  ["images/infantil/escovacao-infantil.webp", "Criança escovando os dentes", "16/9"]
 };
 const ILU_T = {limpeza:"gengivite", restauracao:"carie", implante:"implante", aparelho:"aparelho", clareamento:"clareamento", protese:"protese", placa:"bruxismo", criancas:"infantil"};
@@ -1427,7 +1443,8 @@ function iluminar(raiz) {
     const d = ILU[el.dataset.ilu]; el.dataset.ok = "1"; if (!d) { el.remove(); return; }
     const img = new Image(); img.alt = d[1]; img.decoding = "async"; img.loading = el.closest('.hero') ? "eager" : "lazy";
     el.className = "ilu-wait";
-    img.onload = () => { el.className = "ilu"; el.style.aspectRatio = d[2]; };
+    img.onload = () => { el.className = "ilu"; el.style.aspectRatio = d[2];
+      if (d[3]) el.insertAdjacentHTML('afterend', `<div class="leg n${d[3].length}">${d[3].map((l, i) => `<div><b><span>${i + 1}</span>${l[0]}</b><small>${l[1]}</small></div>`).join("")}</div>`); };
     img.onerror = () => el.remove();
     img.src = d[0]; el.appendChild(img);
   });
@@ -1435,30 +1452,49 @@ function iluminar(raiz) {
 new MutationObserver(() => iluminar()).observe(document.body, {childList: true, subtree: true});
 iluminar();
 
-/* ============ COMPARAR TIPOS DE APARELHO ============ */
-const APAR = [
-  {k:"metalico", n:"Metálico", alt:"Sorriso com aparelho de bráquetes metálicos",
-   t:["Pequenas peças de metal (bráquetes) coladas nos dentes e ligadas por um fio.", "É fixo: só o dentista coloca e tira. Pede capricho na escovação e cuidado com alimentos duros e grudentos."]},
-  {k:"estetico", n:"Estético", alt:"Sorriso com aparelho de bráquetes estéticos",
-   t:["Funciona como o metálico, mas os bráquetes são da cor do dente ou transparentes, por isso aparecem menos.", "Também é fixo e pede os mesmos cuidados na escovação e na alimentação."]},
-  {k:"alinhador", n:"Alinhador", alt:"Sorriso com alinhador transparente",
-   t:["Placas transparentes feitas sob medida, trocadas por novas de tempos em tempos, conforme o plano do dentista.", "É removível: tira para comer e escovar. Precisa ser usado quase o dia todo para funcionar. Às vezes, pequenos botões da cor do dente são colados para ajudar a mover os dentes."]}
-];
-let aparSel = "metalico";
-function comparaAparelho() {
-  const a = APAR.find(x => x.k === aparSel);
-  return `<div class="compara" id="compara">
-    <div class="chips wrap" role="tablist" aria-label="Tipos de aparelho">${APAR.map(x => `<button class="chip ${x.k === aparSel ? "on" : ""}" role="tab" aria-selected="${x.k === aparSel}" data-ap="${x.k}">${x.n}</button>`).join("")}</div>
-    <div class="cfoto"><img src="images/tratamentos/aparelho-${a.k}.webp" alt="${a.alt}" onerror="this.parentNode.hidden=true"></div>
-    <div class="ctxt">${a.t.map(p => `<p>${p}</p>`).join("")}</div>
-    <p class="hint" style="margin:6px 0 0">Cada tipo tem suas indicações. O dentista avalia e indica o mais adequado para o seu caso.</p>
-  </div>`;
+/* ============ COMPARADORES (aparelhos e próteses) ============ */
+const COMP = {
+  aparelho: {pasta:"aparelho", aviso:"Cada tipo tem suas indicações. O dentista avalia e indica o mais adequado para o seu caso.", corte:true, itens:[
+    {k:"metalico", n:"Metálico", alt:"Sorriso com aparelho de bráquetes metálicos",
+     t:["Pequenas peças de metal (bráquetes) coladas nos dentes e ligadas por um fio.", "É fixo: só o dentista coloca e tira. Pede capricho na escovação e cuidado com alimentos duros e grudentos."]},
+    {k:"estetico", n:"Estético", alt:"Sorriso com aparelho de bráquetes estéticos",
+     t:["Funciona como o metálico, mas os bráquetes são da cor do dente ou transparentes, por isso aparecem menos.", "Também é fixo e pede os mesmos cuidados na escovação e na alimentação."]},
+    {k:"alinhador", n:"Alinhador", alt:"Sorriso com alinhador transparente",
+     t:["Placas transparentes feitas sob medida, trocadas por novas de tempos em tempos, conforme o plano do dentista.", "É removível: tira para comer e escovar. Precisa ser usado quase o dia todo para funcionar. Às vezes, pequenos botões da cor do dente são colados para ajudar a mover os dentes."]}]},
+  protese: {pasta:"protese", aviso:"Cada tipo tem suas indicações. O dentista avalia e indica a mais adequada para o seu caso.", grupos:[["Removíveis",["grampos","flexivel","peek","hibrida","total"]],["Fixas",["ponte","implante","protocolo"]]], itens:[
+    {k:"grampos", n:"Com grampos", alt:"Prótese parcial removível com estrutura e grampos de metal",
+     t:["Uma estrutura fina de metal, com grampos que se apoiam nos dentes vizinhos. Sai da boca para limpar.", "É resistente e fácil de consertar. Os grampos podem aparecer ao sorrir."]},
+    {k:"flexivel", n:"Flexível", alt:"Prótese parcial removível flexível, cor de gengiva, sem metal",
+     t:["Feita de um material flexível cor de gengiva, sem metal à vista. Sai da boca para limpar.", "É mais discreta e leve. Mastiga com menos força e, se quebrar, o conserto é mais difícil."]},
+    {k:"peek", n:"PEEK", alt:"Prótese parcial removível com estrutura de PEEK na cor do dente",
+     t:["A estrutura é de PEEK, um material moderno e leve, na cor do dente, no lugar do metal. Sai da boca para limpar.", "É bonita e não costuma causar alergia. Por ser novidade, ainda não há estudos de longo prazo sobre ela."]},
+    {k:"hibrida", n:"Presa em implantes", alt:"Prótese removível que encaixa em implantes",
+     t:["Uma prótese removível que encaixa em implantes no osso. Por isso fica bem mais firme ao falar e comer.", "Sai da boca para limpar. Precisa de cirurgia para os implantes, e as peças de encaixe se desgastam e são trocadas com o tempo."]},
+    {k:"total", n:"Total (dentadura)", alt:"Par de próteses totais, de cima e de baixo",
+     t:["Substitui todos os dentes de cima ou de baixo e fica apoiada na gengiva.", "Sai da boca para limpar e para dormir, salvo outra orientação do dentista."]},
+    {k:"ponte", n:"Sobre dentes", alt:"Prótese fixa (ponte) apoiada em dois dentes",
+     t:["Coroas presas nos dentes vizinhos seguram o dente que falta. É a chamada ponte.", "Não sai da boca. Os dentes de apoio são desgastados para receber as coroas, e a limpeza por baixo da ponte pede fio próprio."]},
+    {k:"implante", n:"Sobre implantes", alt:"Prótese fixa sobre dois implantes",
+     t:["Dentes fixos presos em implantes no osso, sem mexer nos dentes vizinhos.", "Não sai da boca. Precisa de cirurgia e de um tempo de cicatrização antes dos dentes definitivos."]},
+    {k:"protocolo", n:"Protocolo", alt:"Prótese protocolo fixa sobre implantes",
+     t:["Uma arcada inteira de dentes, fixa sobre alguns implantes, para quem perdeu todos os dentes de cima ou de baixo.", "Não sai da boca: só o dentista remove, nas revisões. A limpeza em casa pede escovas e fios próprios."]}]}
+};
+const compSel = {aparelho:"metalico", protese:"grampos"};
+function comparador(id) {
+  const c = COMP[id], sel = c.itens.find(x => x.k === compSel[id]);
+  const chip = x => `<button class="chip ${x.k === sel.k ? "on" : ""}" role="tab" aria-selected="${x.k === sel.k}" data-cp="${id}:${x.k}">${x.n}</button>`;
+  const abas = c.grupos ? c.grupos.map(([g, ks]) => `<div class="cgrupo"><small>${g}</small><div class="chips wrap" role="tablist" aria-label="${g}">${ks.map(k => chip(c.itens.find(x => x.k === k))).join("")}</div></div>`).join("")
+    : `<div class="chips wrap" role="tablist">${c.itens.map(chip).join("")}</div>`;
+  return `<div class="compara ${c.corte ? "corte" : ""}" id="comp-${id}">${abas}
+    <div class="cfoto"><img src="images/tratamentos/${c.pasta}-${sel.k}.webp" alt="${sel.alt}" onerror="this.parentNode.hidden=true"></div>
+    <div class="ctxt">${sel.t.map(p => `<p>${p}</p>`).join("")}</div>
+    <p class="hint" style="margin:6px 0 0">${c.aviso}</p></div>`;
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-ap]'); if (!b) return;
-  aparSel = b.dataset.ap; const c = $('#compara'); if (c) c.outerHTML = comparaAparelho();
+  const b = e.target.closest('[data-cp]'); if (!b) return;
+  const [id, k] = b.dataset.cp.split(":"); compSel[id] = k; const el = $('#comp-' + id); if (el) el.outerHTML = comparador(id);
 });
-APAR.forEach(x => { const i = new Image(); i.src = `images/tratamentos/aparelho-${x.k}.webp`; });
+Object.values(COMP).forEach(c => c.itens.forEach(x => { const i = new Image(); i.src = `images/tratamentos/${c.pasta}-${x.k}.webp`; }));
 
 function renderDetalhe(id) {
   const t = T.find(x => x.id === id); if (!t) return false;
@@ -1466,7 +1502,7 @@ function renderDetalhe(id) {
     <button class="back" id="dBack">‹ Voltar</button>
     <div class="dhead"><span class="ic ${t.cor === "o" ? "i-o" : ""}">${svg(t.ic)}</span><h2 style="margin:0">${t.nome}</h2></div>
     <p class="lead">${t.resumo}</p>
-    ${t.id === "aparelho" ? comparaAparelho() : ILU_T[t.id] ? `<div data-ilu="${ILU_T[t.id]}"></div>` : ""}
+    ${COMP[t.id] ? comparador(t.id) : ILU_T[t.id] ? `<div data-ilu="${ILU_T[t.id]}"></div>` : ""}
     <div class="sec"><h3>Como funciona</h3>${t.func.map(p => `<p style="margin:.2rem 0 .7rem">${p}</p>`).join("")}</div>
     ${t.evitar.length ? `<div class="sec"><h3>O que evitar</h3><ul>${li(t.evitar)}</ul></div>` : ""}
     <div class="sec" style="border-bottom:0"><h3>No dia a dia</h3><ul>${li(t.dia)}</ul></div>
@@ -1478,7 +1514,7 @@ function renderDetalhe(id) {
 }
 
 /* ============ PREVENÇÃO, SAÚDE, SABER, URGÊNCIA ============ */
-$('#listaPrev').innerHTML = `<p class="hint" style="margin:14px 0 6px">Toque em um tema para abrir.</p>` + PREV.map((g, i) => grupo(g.g, g.ic, g.it, i === 0)).join("");
+$('#listaPrev').innerHTML = `<p class="hint" style="margin:14px 0 6px">Toque em um tema para abrir.</p>` + PREV.map((g, i) => grupo(g.g, g.ic, g.it, i === 0, g.g === "Fio dental" ? "fio" : null)).join("");
 /* Cada tema de Saúde ligado a uma pergunta do perfil */
 const SAUDE_P = {diabetes:["diabetes"], gestacao:["gestacao"], menopausa:["menopausa"], coracao:["coracao"], apneia:["apneia"], idosos:["idade65","dificuldade"], cigarro:["fumo"], alcool:["alcool"], "boca-seca":["bocaseca","remedios"], osteoporose:["osteoporose"], cancer:["cancer"], refluxo:["refluxo"]};
 const noPerfil = s => (SAUDE_P[s.id] || []).some(k => S.perfil.includes(k));
